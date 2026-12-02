@@ -1,0 +1,11 @@
+# Cloudflare Worker 配置
+# 部署方式二选一：
+#   A. 网页一键：打开 https://deploy.workers.cloudflare.com/?url=https://github.com/18752470347/su7
+#   B. 手动：Cloudflare 控制台 → Workers → Create → 粘贴 parse-worker.js 内容 → Deploy
+
+name = "yingshi-parse"
+main = "parse-worker.js"
+compatibility_date = "2024-09-23"
+
+# 免费版每天 10 万次请求，个人用足够
+# 部署完地址形如：https://yingshi-parse.你的子域.workers.dev
