@@ -123,15 +123,45 @@ async function parseBilibili(target) {
     const s = await getJSON(sUrl, hdr);
     const eps = (s && s.result && s.result.episodes) || [];
     if (!eps.length) throw new Error("番剧接口没有返回剧集");
-    const first = eps[0];
-    out.title = clean((s.result.season_title || s.result.title || "") + " " + (first.title || "")).trim();
-    out.videos.push({
-      url: first.link || target,
-      type: "page",
-      label: "第 1 话 · 打开原页",
-      note: "番剧正片需要大会员，这里给的是原始剧集页",
-    });
+
+    out.title = clean((s.result.season_title || s.result.title || "") + " " + (eps[0].title || "")).trim();
+
+    // 番剧/影视用 pgc 播放接口，未登录也能拿到试看片段
+    const epId = eps[0].id;
+    for (const fnval of [0, 16]) {
+      try {
+        const p = await getJSON(
+          `https://api.bilibili.com/pgc/player/web/playurl?ep_id=${epId}&qn=80&fnval=${fnval}&fourk=1`, hdr);
+        const d = (p && (p.result || p.data)) || {};
+        if (d.durl && d.durl.length) {
+          d.durl.forEach((x, i) => out.videos.push({
+            url: x.url, type: "mp4",
+            label: (eps.length > 1 ? "第1话 " : "") + "MP4 线路 " + (i + 1),
+            quality: qn(d.quality),
+          }));
+          break;
+        }
+        if (d.dash && d.dash.video && d.dash.video.length) {
+          const vs = d.dash.video.slice().sort((a, b) => b.id - a.id);
+          const as = (d.dash.audio || []).slice().sort((a, b) => b.id - a.id);
+          out.videos.push({
+            url: vs[0].baseUrl || vs[0].base_url,
+            type: "mp4", label: "DASH 视频轨", quality: qn(vs[0].id),
+            dash: true, audio: as[0] ? (as[0].baseUrl || as[0].base_url) : null,
+          });
+          break;
+        }
+      } catch (e) { /* 换下一个 fnval */ }
+    }
+
+    if (!out.videos.length) {
+      out.videos.push({
+        url: eps[0].link || target, type: "page",
+        label: "打开剧集页", note: "没能拿到播放地址，可能已下架",
+      });
+    }
     out.ok = true;
+    out.note = /会员|大会员/.test(eps[0].badge || "") ? "该集需要大会员，这里给的是试看片段" : "";
     return out;
   }
 
@@ -467,7 +497,21 @@ function boot(){
     .then(function(r){ return r.json(); })
     .then(function(j){
       if (!j || !j.ok || !j.videos || !j.videos.length) {
-        fail("解析失败", (j && (j.error || j.note)) ? (j.error || j.note) : "该站点没有可识别的直链。");
+        var host = "";
+        try { host = new URL(TARGET).hostname; } catch (e) {}
+        var tip = "";
+        if (/iqiyi/.test(host)) {
+          tip = "爱奇艺正片的播放地址由加密 XHR 下发，还带 vf 签名，服务端拿不到。";
+        } else if (/qq\\.com/.test(host)) {
+          tip = "腾讯视频的 getinfo 接口对会员片直接返回「暂不可观看」。";
+        } else if (/youku/.test(host)) {
+          tip = "优酷播放页是纯 JS 渲染，HTML 里不含任何 m3u8，需要 ykt 签名。";
+        } else if (/mgtv/.test(host)) {
+          tip = "芒果的播放接口需要签名校验。";
+        }
+        var reason = (j && (j.error || j.note)) ? (j.error || j.note) : "页面里没有可识别的直链。";
+        fail("这个链接解析不了", reason + (tip ? "<br><br>" + tip : "") +
+          "<br><br>可以点右上角「原页」直接去官方看，或换一个 B站 的片源试试。");
         return;
       }
       window.__title = j.title || "视频";
