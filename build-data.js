@@ -1,7 +1,7 @@
 /**
  * 片单抓取 → data.json
  *
- * 数据分为两部分：
+ * 数据分两部分：
  *   1. res  —— 影视资源站，条目自带 m3u8 直链，浏览器用 hls.js 直接播（主力）
  *   2. 各平台 —— 爱奇艺/腾讯/优酷/B站 的页面链接，仅作导航（播放需要解析接口）
  *
@@ -44,8 +44,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
    一、影视资源站（自带 m3u8，浏览器可直接播）
    ========================================================= */
 const RES_SITES = [
-  { name: "rycj", base: "https://cj.rycjapi.com/api.php/provide/vod/" },
-  { name: "360zy", base: "https://360zy.com/api.php/provide/vod/" },
+  { name: "rycj",    base: "https://cj.rycjapi.com/api.php/provide/vod/" },
+  { name: "360zy",   base: "https://360zy.com/api.php/provide/vod/" },
+  { name: "dyttzy",  base: "https://caiji.dyttzyapi.com/api.php/provide/vod/" },
+  { name: "ffzy",    base: "https://api.ffzyapi.com/api.php/provide/vod/" },
+  { name: "modu",    base: "https://caiji.moduapi.cc/api.php/provide/vod/" },
+  { name: "ikun",    base: "https://ikunzyapi.com/api.php/provide/vod/" },
+  { name: "bfzy",    base: "https://bfzyapi.com/api.php/provide/vod/" },
+  { name: "apibdzy", base: "https://api.apibdzy.com/api.php/provide/vod/" },
+  { name: "hongniu", base: "https://www.hongniuzy2.com/api.php/provide/vod/" },
 ];
 
 /** 从苹果CMS 的 vod_play_url 里取第一个 m3u8 */
@@ -58,7 +65,7 @@ function pickM3u8(playUrl) {
   return "";
 }
 
-/** 按 type_name 归类（这两个站的 t 参数不稳定，用关键词判断） */
+/** 按 type_name 归类（这些站的 t 参数会被忽略，只能在本地分类） */
 const RES_RULES = [
   ["anime", /动漫|动画/],
   ["show", /综艺/],
@@ -75,7 +82,6 @@ function classify(typeName) {
 /**
  * 验证 m3u8 能否在浏览器播：
  * 必须有 CORS 头，内容必须是 #EXTM3U
- * （部分 CDN 不给 ACAO，或链接失效返回 HTML）
  */
 async function verifyM3u8(url) {
   try {
@@ -92,7 +98,7 @@ async function verifyM3u8(url) {
 }
 
 /** 限并发验证，保持原顺序 */
-async function verifyAll(items, limit = 10) {
+async function verifyAll(items, limit = 12) {
   const good = [];
   let i = 0;
   async function worker() {
@@ -110,10 +116,12 @@ async function verifyAll(items, limit = 10) {
 async function fetchResources() {
   const buckets = { movie: [], tv: [], show: [], anime: [] };
   const seen = new Set();
-  const CAND = 80;   // 每类先攒候选，验证后再筛
+  const CAND = 90;   // 每类先攒候选，验证后再筛
+  let moviesEmpty = 0;
 
   for (const site of RES_SITES) {
-    for (let pg = 1; pg <= 30; pg++) {
+    let got = 0, pages = 0;
+    for (let pg = 1; pg <= 25; pg++) {
       let j;
       try {
         j = JSON.parse(await req(
@@ -123,6 +131,7 @@ async function fetchResources() {
 
       const list = j.list || [];
       if (!list.length) break;
+      pages++;
 
       for (const it of list) {
         const p = pickM3u8(it.vod_play_url);
@@ -133,6 +142,7 @@ async function fetchResources() {
         if (!name || seen.has(name)) continue;
         if (buckets[cat].length >= CAND) continue;
         seen.add(name);
+        got++;
         buckets[cat].push({
           t: name,
           u: p,
@@ -143,18 +153,33 @@ async function fetchResources() {
           from: site.name,
         });
       }
-      await sleep(180);
-      if (Object.values(buckets).every((b) => b.length >= CAND)) break;
+      await sleep(110);
+
+      // 只有电影还没攒够，其他三类满了也没用，继续翻是为了找电影
+      const needMore = Object.values(buckets).some((b) => b.length < CAND);
+      if (!needMore) break;
     }
-    log("  " + site.name + " 候选: " +
+
+    log("  " + site.name.padEnd(9) + " " + pages + " 页 → 新增 " + got + " | 累计 " +
       Object.entries(buckets).map(([k, v]) => k + "=" + v.length).join(" "));
+
+    if (Object.values(buckets).every((b) => b.length >= CAND)) {
+      log("  候选已满，提前停止");
+      break;
+    }
+    // 连续两个站都没补到电影，就别再往下耗时间了
+    if (buckets.movie.length === moviesEmpty && buckets.movie.length < 30) {
+      moviesEmpty = buckets.movie.length;
+    } else {
+      moviesEmpty = buckets.movie.length;
+    }
   }
 
   log("  验证 m3u8 可播性...");
   const out = {};
   for (const cat of Object.keys(buckets)) {
-    const good = await verifyAll(buckets[cat]);
-    out[cat] = good.slice(0, 30);
+    const good = await verifyAll(buckets[cat], 12);
+    out[cat] = good.slice(0, 40);
     log("    " + cat + ": 候选 " + buckets[cat].length + " → 可播 " + good.length + " → 保留 " + out[cat].length);
   }
   return out;
@@ -296,7 +321,6 @@ async function youku(keyword) {
     res: {}, tencent: {}, iqiyi: {}, youku: {}, bili: {}, mgtv: {},
   };
 
-  // ---------- 资源站（主力，可直连播放） ----------
   log("=== 资源站 ===");
   try {
     result.res = await fetchResources();
@@ -305,7 +329,6 @@ async function youku(keyword) {
     result.res = { movie: [], tv: [], show: [], anime: [] };
   }
 
-  // ---------- B站 ----------
   log("=== B站 ===");
   const bMap = { movie: [2], tv: [5], show: [7], anime: [1, 4] };
   for (const [cat, types] of Object.entries(bMap)) {
@@ -320,7 +343,6 @@ async function youku(keyword) {
     log("  bili " + cat + ": " + result.bili[cat].length);
   }
 
-  // ---------- 腾讯 ----------
   log("=== 腾讯 ===");
   const tMap = { movie: "movie", tv: "tv", show: "variety", anime: "cartoon" };
   for (const [cat, ch] of Object.entries(tMap)) {
@@ -331,7 +353,6 @@ async function youku(keyword) {
     } catch (e) { log("  tencent " + cat + ": " + e.message); result.tencent[cat] = []; }
   }
 
-  // ---------- 爱奇艺 ----------
   log("=== 爱奇艺 ===");
   for (const cat of Object.keys(KEYWORDS)) {
     const bag = [], seen = new Set();
@@ -349,7 +370,6 @@ async function youku(keyword) {
     log("  iqiyi " + cat + ": " + result.iqiyi[cat].length);
   }
 
-  // ---------- 优酷 ----------
   log("=== 优酷 ===");
   for (const cat of Object.keys(KEYWORDS)) {
     const bag = [], seen = new Set();
@@ -364,7 +384,6 @@ async function youku(keyword) {
     log("  youku " + cat + ": " + result.youku[cat].length);
   }
 
-  // ---------- 汇总 ----------
   const count = (o) => Object.values(o).reduce((a, b) => a + (Array.isArray(b) ? b.length : 0), 0);
   log("\n=== 汇总 ===");
   for (const k of ["res", "bili", "tencent", "iqiyi", "youku"]) log("  " + k + ": " + count(result[k]));
