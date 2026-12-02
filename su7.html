@@ -1168,7 +1168,12 @@ html.dark-mode .top-card .plate-photo::after{
    08 天气卡（内容压紧，让 121px 高度装得下全部指标）
    ========================================================================== */
 .top-right .weather-widget{
-  display:flex;flex-direction:column;justify-content:space-between;gap:0;
+  /* §54 space-between → center：卡片高度是 .top-right 的 1.08fr 决定的（不随内容长），
+     用 space-between 时最后一行永远被顶到内容区底沿 —— 内容再紧凑，日出日落行
+     也没多出一点下边距，字体稍高 1px 就被 overflow:hidden 切掉笔画。
+     改居中后，省下来的余量上下均分（393×932 实测上下各 6.5px），那行离底边有呼吸位，
+     几像素的字形差异也只是吃掉余量，不会切字。 */
+  display:flex;flex-direction:column;justify-content:safe center;gap:0;
   padding:8px 11px;
   min-height:0;
 }
@@ -1208,20 +1213,20 @@ html.dark-mode .weather-widget.night .weather-icon{
 }
 .top-right .weather-info{flex:0 0 auto;min-width:0;margin:0;gap:0}
 .top-right .weather-temp{
-  font-size:clamp(21px,5.9vw,24px);line-height:1.06;letter-spacing:-.9px;font-weight:300;
+  font-size:clamp(21px,5.9vw,24px);line-height:1.0;letter-spacing:-.9px;font-weight:300;
   background:var(--grad-cool);
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
   filter:drop-shadow(0 2px 8px rgba(78,104,255,.22));
 }
-.top-right .weather-minmax{font-size:11.5px;line-height:14px;font-weight:700;margin:0;gap:3px}
+.top-right .weather-minmax{font-size:11.5px;line-height:12.5px;font-weight:700;margin:0;gap:3px}
 .weather-minmax .max-temp{color:#FF7A59}
 .weather-minmax .min-temp{color:#5B8CFF}
 html.dark-mode .weather-minmax .max-temp{color:#FF9A7E}
 html.dark-mode .weather-minmax .min-temp{color:#8AAAFF}
 
 /* 天气 + 城市 合并成一行，省一行高度 */
-.wx-sub{display:flex;align-items:center;gap:4px;min-width:0;margin-top:1px;line-height:13px}
+.wx-sub{display:flex;align-items:center;gap:4px;min-width:0;margin-top:0;line-height:13px}
 .top-right .weather-desc{
   font-size:11px;line-height:13px;font-weight:600;margin:0;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -1244,7 +1249,10 @@ html.dark-mode .top-right .weather-location{color:#B7BDE0}
 /* 五项实时指标：2 列 3 行，紫外线整行 */
 .wx-detail{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:2px 6px;margin-top:4px;line-height:1.2;
+  /* §54 行高 1.2 → 1.04、上边距 4 → 3：三行共省约 6px。
+     卡片高度是 .top-right 的 1.08fr 定的，不随内容长，所以省下来的每一像素
+     都是底部日出日落行的余量（改之前那一行正好贴死在卡片内沿上） */
+  gap:2px 6px;margin-top:3px;line-height:1.04;
 }
 .wx-d{display:flex;align-items:baseline;gap:3px;min-width:0;font-variant-numeric:tabular-nums}
 .wx-d > span{font-size:8.5px;font-weight:700;color:var(--label-2);flex:0 0 auto;letter-spacing:-.1px}
@@ -1259,7 +1267,7 @@ html.dark-mode .wx-uvlv{color:#AEB6E0}
 /* 日出 / 日落：图标改描边 SVG（FA 的实心太阳在 10px 下糊成八角星），
    连线改成「当日进度」——底轨 + 已走部分 + 当前时间光点，由 JS 设置 --p */
 .wx-sun{
-  display:flex;align-items:center;gap:5px;margin-top:3px;line-height:1.15;
+  display:flex;align-items:center;gap:5px;margin-top:1px;line-height:1;
   font-size:9px;font-weight:600;color:var(--label-2);
   font-variant-numeric:tabular-nums;
 }
@@ -1736,10 +1744,13 @@ html.dark-mode .wx7-temp .track{background:rgba(150,165,220,.22)}
 @media (max-height:760px){
   .top-right .weather-widget{padding:6px 10px}
   .top-right .weather-temp{font-size:clamp(19px,5.4vw,22px)}
-  .wx-detail{margin-top:2px;gap:1px 6px}
+  /* §54 矮屏（地址栏展开、可视高 690~760）卡片只有 89~97px 内高，
+     原来日出日落行会被切掉底部 3px。这里把行距压到最紧，正好腾出 2~7px */
+  .wx-detail{margin-top:2px;gap:1px 6px;line-height:1.0}
   .wx-d > span{font-size:8px}
   .wx-d > b{font-size:9px}
-  .wx-sun{margin-top:2px;font-size:8.5px}
+  .wx-sub,.top-right .weather-desc,.top-right .weather-location{line-height:12px}
+  .wx-sun{margin-top:0;font-size:8.5px}
 
   .top-right .calendar-widget{padding:7px 10px;gap:0 8px}
   .top-right .calendar-date-block{width:40px;height:44px;border-radius:10px}
@@ -1777,11 +1788,13 @@ html.dark-mode .wx7-temp .track{background:rgba(150,165,220,.22)}
   .wx-sub{margin-top:0;line-height:11px}
   .top-right .weather-desc,
   .top-right .weather-location{font-size:9.5px;line-height:11px}
-  .wx-detail{margin-top:2px;gap:1px 6px;line-height:1.18}
+  /* §54 行高 1.18 → 1.0：极矮档卡片内高只剩 ~89px，三行指标省下的 3px
+     正好让日出日落行不再被底边切掉 */
+  .wx-detail{margin-top:2px;gap:1px 6px;line-height:1.0}
   .wx-d > span{font-size:8px}
   .wx-d > b{font-size:9px}
   .wx-uvlv{font-size:7.5px}
-  .wx-sun{margin-top:1px;font-size:8px}
+  .wx-sun{margin-top:0;font-size:8px}
 
   .top-right .calendar-widget{padding:6px 9px}
   .top-right .calendar-date-block{width:38px;height:42px}
@@ -2986,9 +2999,16 @@ html.dark-mode .profile-row .subtitle .line-1{
    ========================================================================== */
 @media (max-width:560px){
   :root{
-    --lg-blur:12px;
+    /* §55 12 → 10：同会话 A/B 实测（雨、430×932@2.6x）
+         12px → 10px：14 → 19fps（+36%）
+         10px → 8px ：19 → 20fps（+5%）
+         12px → 无 ：14 → 26fps
+       也就是说 12→10 这一段就吃掉了「去掉整层毛玻璃」一半以上的收益 ——
+       高斯半径到这个量级，成本涨得比半径快，10px 是曲线的拐点。
+       肉眼上 10px 仍然是一块磨砂玻璃，只是背后的云边界略清晰一点点。 */
+    --lg-blur:10px;
     --lg-sat:162%;
-    --lg-filter:blur(12px) saturate(162%);
+    --lg-filter:blur(10px) saturate(162%);
   }
   .weather-sheet-overlay .weather-sheet-panel,
   .city-picker-panel,
@@ -3348,7 +3368,9 @@ html.dark-mode .wxfx-flare{mix-blend-mode:screen}
 .wxfx-fog i{
   position:absolute;left:-35%;width:170%;height:46vh;border-radius:50%;
   background:radial-gradient(closest-side,var(--fx-fog) 0%,transparent 78%);
-  filter:blur(22px);will-change:transform;
+  /* §55 去掉 will-change：170% 宽 + blur(22px) 的层再永久提层，雾天时和云层叠加
+     就是同一类浪费（见云层上的说明） */
+  filter:blur(22px);
 }
 .wxfx-fog i:nth-child(1){top:-2%;animation:fxfFog 46s ease-in-out infinite}
 .wxfx-fog i:nth-child(2){top:28%;opacity:.82;animation:fxfFog 64s ease-in-out infinite reverse}
@@ -3367,7 +3389,8 @@ html.dark-mode .wxfx-flare{mix-blend-mode:screen}
 .wxfx-smog i{
   position:absolute;left:-40%;width:180%;height:52vh;border-radius:50%;
   background:radial-gradient(closest-side,var(--fx-smog) 0%,transparent 76%);
-  filter:blur(26px);will-change:transform;
+  /* §55 同雾层 */
+  filter:blur(26px);
 }
 .wxfx-smog i:nth-child(1){top:34%;animation:fxfFog 74s ease-in-out infinite}
 .wxfx-smog i:nth-child(2){top:64%;opacity:.85;animation:fxfFog 96s ease-in-out infinite reverse}
@@ -4144,14 +4167,18 @@ html.dark-mode{
   width:var(--cw,40%);height:var(--ch,22%);left:var(--cl,20%);top:var(--ct,5%);
   animation:fxfDriftA var(--dur,24s) ease-in-out infinite;
   animation-delay:var(--dl,0s);
-  will-change:transform;
+  /* §55 这里原来有 will-change:transform。六团乌云 + 五团白云 = 22 个元素，
+     每个都被永久提成独立合成层；它们的父层还挂着 mask，于是合成器每帧要
+     单独处理二十多层「带遮罩的独立层」。同会话 A/B（雨、430×932）：
+     去掉这一行 16 → 34fps。动画还在跑，Chrome 本来就会给正在做 transform
+     动画的元素提升层 —— will-change 在这里只是把"提前提升"变成"永久提升"，
+     纯浪费。 */
 }
 .wxfx-storm i>b,.wxfx-sky i>b{
   display:block;width:100%;height:100%;border-radius:50%;
   animation:fxfMorphA var(--mdur,15s) ease-in-out infinite;
   animation-delay:var(--mdl,0s);
-  will-change:transform;
-}
+  /* §55 同上，b 层也不需要 will-change */ }
 .wxfx-storm i{animation-name:fxfDriftA}
 .wxfx-storm i:nth-child(2n){animation-name:fxfDriftB}
 .wxfx-sky i{animation-name:fxfDriftB}
@@ -4205,7 +4232,11 @@ html.dark-mode{
     /* §51 受光边放在最底层、卡在云的左上外沿：它不盖住深色团块，
        只在轮廓外那一圈透出来，看起来才像"边被天光擦亮"，而不是贴了个亮斑 */
     radial-gradient(34% 30% at var(--p4,26% 34%),var(--storm-hl) 0%,var(--storm-hl) 34%,transparent 78%);
-  filter:blur(6px);
+  /* §55 去掉 blur(6px)：这层每帧都在做非等比 scale（fxfMorph），
+     带 filter 的元素一变形，模糊就必须按新尺寸重算 —— 六团云 × 满屏面积 × 60fps。
+     同会话 A/B（雨、430×932）：去掉这一行 17 → 34fps，是所有单项里最大的一笔。
+     观感上几乎没变：每颗浓团本来就是「0→46% 满色 + 渐隐到 80%」，
+     过渡段在 300px 宽的团上有 120px，比 6px 模糊柔得多，模糊只是把本来就软的边再抹一层。 */
 }
 /* 六个团错落摆，彼此只交叠一点 —— 交叠太多又会糊成一条灰带 */
 .wxfx-storm i:nth-child(1){--cw:46%;--ch:26%;--cl:-3%;--ct:4%;
@@ -4285,7 +4316,8 @@ html.dark-mode .wxfx-sky{
     /* §51 云底暗面：真云的上半截白、下半截偏青灰。补这层之前，
        白云就是一团"白雾"，没有体积；有了它，云底压得住，才有棉花的样子 */
     radial-gradient(44% 34% at var(--p4,52% 86%),rgba(146,170,206,.34) 0%,rgba(146,170,206,.34) 40%,rgba(146,170,206,0) 82%);
-  filter:blur(4px);
+  /* §55 同乌云：形变动画期间这层 4px 模糊每帧重算，收益不如直接去掉 ——
+     白云的浓团渐隐段更长，去模糊后边缘反而更干净 */
 }
 html.dark-mode .wxfx-sky i>b{
   background:
@@ -4417,7 +4449,7 @@ html.sheet-open{overscroll-behavior:none}
         })();
     </script>
 <script id="pwa-sw-src" type="text/plain">// 苏FA36165 个人主页 Service Worker
-var VERSION = 'su-fa36165-v41';
+var VERSION = 'su-fa36165-v44';
 var SHELL = './';
 var CORE = ['./'];
 
@@ -5517,10 +5549,11 @@ self.addEventListener('fetch', function (e) {
                 function splInk() { return isDark() ? INK_SPL_D : INK_SPL_L; }
 
                 function resize() {
-                    /* 1.8 而不是 2：雨丝线宽只有 1~1.5px，2 倍和 1.8 倍肉眼分不出来，
-                       但整块画布面积少 19%、每帧填充的像素少 19% —— 满屏 canvas 的成本
-                       几乎全在填充率上 */
-                    dpr = Math.min(1.8, window.devicePixelRatio || 1);
+                    /* §55 1.8 → 1.5：这块画布是满屏的，成本几乎全在每帧填充的像素数上。
+                       1.8 时 774×1678 ≈ 130 万像素/帧；1.5 时 645×1398 ≈ 90 万（−31%）。
+                       雨丝只有 1~1.5 CSS px 宽，画布再高清也只是把一根细线画得更细，
+                       在 2.6 倍屏上放大回去反而更柔和 —— 雪粒/雨点同理，看不出来。 */
+                    dpr = Math.min(1.5, window.devicePixelRatio || 1);
                     W = canvas.clientWidth || window.innerWidth;
                     H = canvas.clientHeight || window.innerHeight;
                     canvas.width = Math.max(1, Math.round(W * dpr));
@@ -5990,7 +6023,7 @@ self.addEventListener('fetch', function (e) {
                     var canDraw = !!(probe.getContext && probe.getContext('2d'));
                     /* 低端机不给 60fps 也不砍掉：水珠是这轮的主角，砍掉等于白做。
                        改成珠数打六折 + 24fps，重绘量掉到四成 */
-                    var fps = isLowEnd ? 22 : 26;
+                    var fps = isLowEnd ? 20 : 22;
 
                     function r2(a, b) { return a + Math.random() * (b - a); }
 
@@ -6019,10 +6052,11 @@ self.addEventListener('fetch', function (e) {
                     function sizeCanvas() {
                         var w = Math.max(1, window.innerWidth || 360);
                         var h = Math.max(1, window.innerHeight || 640);
-                        /* 1.5 倍封顶：珠子直径只有 1~4px，1.5 倍和 2 倍肉眼分不出来，
-                           但整块覆盖层的像素少了 44% —— 这层每帧都要重新上传/合成，
-                           面积就是它的成本本身 */
-                        var d = Math.min(1.5, window.devicePixelRatio || 1);
+                        /* §55 1.5 → 1.2：这层每帧都要把整块画布重新上传给合成器
+                           （645×1398 时约 3.6MB × 26 次/秒），面积就是成本本身。
+                           珠子直径 1~4px，1.2 倍下仍有 1.2~4.8 设备像素，
+                           高光的形状变化看不出来。同会话 A/B：整层隐藏 +35%。 */
+                        var d = Math.min(1.2, window.devicePixelRatio || 1);
                         if (cv.width && w === W && h === H && d === dpr) return;
                         W = w; H = h; dpr = d;
                         cv.width = Math.round(w * d);
