@@ -1,6 +1,12 @@
 /**
- * 构建期数据抓取：把各平台真实片单抓成静态 JSON，供 index.html 内嵌。
+ * 片单抓取 → data.json
+ *
+ * 数据分为两部分：
+ *   1. res  —— 影视资源站，条目自带 m3u8 直链，浏览器用 hls.js 直接播（主力）
+ *   2. 各平台 —— 爱奇艺/腾讯/优酷/B站 的页面链接，仅作导航（播放需要解析接口）
+ *
  * 运行：node build-data.js
+ * GitHub Actions 每 6 小时自动跑一次。
  */
 const fs = require("fs");
 
@@ -20,18 +26,167 @@ async function req(url, headers = {}, ua = UA_PC, tries = 2) {
       if (i === tries - 1) throw e;
     }
   }
-  throw new Error("请求失败: " + url);
+  throw new Error("request failed: " + url);
 }
 
 const log = (...a) => console.log(...a);
+
 const clean = (s) =>
-  String(s || "").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
+  String(s || "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&quot;/g, '"').replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'")
+    .replace(/\s+/g, " ").trim();
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* =========================================================
-   1. 腾讯：频道页内联数据（cid + smallCoverPic + JSON-LD 片名）
-      注：cover 页是 SPA 壳，抓它拿不到标题，只能解析频道页本身
+   一、影视资源站（自带 m3u8，浏览器可直接播）
    ========================================================= */
+const RES_SITES = [
+  { name: "rycj", base: "https://cj.rycjapi.com/api.php/provide/vod/" },
+  { name: "360zy", base: "https://360zy.com/api.php/provide/vod/" },
+];
+
+/** 从苹果CMS 的 vod_play_url 里取第一个 m3u8 */
+function pickM3u8(playUrl) {
+  const parts = String(playUrl || "").split("#");
+  for (const p of parts) {
+    const u = (p.includes("$") ? p.split("$")[1] : p).trim();
+    if (u && /^https?:\/\/.+\.m3u8/i.test(u)) return u;
+  }
+  return "";
+}
+
+/** 按 type_name 归类（这两个站的 t 参数不稳定，用关键词判断） */
+const RES_RULES = [
+  ["anime", /动漫|动画/],
+  ["show", /综艺/],
+  ["tv", /剧/],
+  ["movie", /电影|片$/],
+];
+function classify(typeName) {
+  const s = String(typeName || "");
+  if (/解说|预告|花絮/.test(s)) return "";
+  for (const [cat, re] of RES_RULES) if (re.test(s)) return cat;
+  return "";
+}
+
+/**
+ * 验证 m3u8 能否在浏览器播：
+ * 必须有 CORS 头，内容必须是 #EXTM3U
+ * （部分 CDN 不给 ACAO，或链接失效返回 HTML）
+ */
+async function verifyM3u8(url) {
+  try {
+    const r = await fetch(url, {
+      headers: { "User-Agent": UA_PC, Origin: "https://github.io", Range: "bytes=0-600" },
+      signal: AbortSignal.timeout(9000),
+    });
+    if (!r.headers.get("access-control-allow-origin")) return false;
+    const t = (await r.text()).trim();
+    return /^#EXTM3U/.test(t);
+  } catch (e) {
+    return false;
+  }
+}
+
+/** 限并发验证，保持原顺序 */
+async function verifyAll(items, limit = 10) {
+  const good = [];
+  let i = 0;
+  async function worker() {
+    while (i < items.length) {
+      const it = items[i++];
+      if (await verifyM3u8(it.u)) good.push(it);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  const order = new Map(items.map((x, n) => [x, n]));
+  good.sort((a, b) => order.get(a) - order.get(b));
+  return good;
+}
+
+async function fetchResources() {
+  const buckets = { movie: [], tv: [], show: [], anime: [] };
+  const seen = new Set();
+  const CAND = 80;   // 每类先攒候选，验证后再筛
+
+  for (const site of RES_SITES) {
+    for (let pg = 1; pg <= 30; pg++) {
+      let j;
+      try {
+        j = JSON.parse(await req(
+          site.base + "?ac=detail&pg=" + pg,
+          { Accept: "application/json,text/plain,*/*" }, UA_PC, 1));
+      } catch (e) { break; }
+
+      const list = j.list || [];
+      if (!list.length) break;
+
+      for (const it of list) {
+        const p = pickM3u8(it.vod_play_url);
+        if (!p) continue;
+        const cat = classify(it.type_name);
+        if (!cat) continue;
+        const name = clean(it.vod_name).slice(0, 40);
+        if (!name || seen.has(name)) continue;
+        if (buckets[cat].length >= CAND) continue;
+        seen.add(name);
+        buckets[cat].push({
+          t: name,
+          u: p,
+          i: it.vod_pic || "",
+          r: clean(it.vod_remarks || "").slice(0, 16),
+          y: String(it.vod_year || "").slice(0, 4),
+          g: clean(it.type_name || "").slice(0, 8),
+          from: site.name,
+        });
+      }
+      await sleep(180);
+      if (Object.values(buckets).every((b) => b.length >= CAND)) break;
+    }
+    log("  " + site.name + " 候选: " +
+      Object.entries(buckets).map(([k, v]) => k + "=" + v.length).join(" "));
+  }
+
+  log("  验证 m3u8 可播性...");
+  const out = {};
+  for (const cat of Object.keys(buckets)) {
+    const good = await verifyAll(buckets[cat]);
+    out[cat] = good.slice(0, 30);
+    log("    " + cat + ": 候选 " + buckets[cat].length + " → 可播 " + good.length + " → 保留 " + out[cat].length);
+  }
+  return out;
+}
+
+/* =========================================================
+   二、各平台页面链接（导航用）
+   ========================================================= */
+const KEYWORDS = {
+  movie: ["电影", "热播电影", "院线电影", "高分电影"],
+  tv: ["电视剧", "热播电视剧", "国产剧", "美剧"],
+  show: ["综艺", "热播综艺", "真人秀"],
+  anime: ["动漫", "国漫", "动画电影"],
+};
+
+/* ---------- B站 PGC 影视榜 ---------- */
+async function bili(seasonType) {
+  const txt = await req(
+    "https://api.bilibili.com/pgc/season/rank/web/list?season_type=" + seasonType + "&day=3",
+    { Referer: "https://www.bilibili.com/" });
+  const j = JSON.parse(txt);
+  const list = (j && j.result && j.result.list) || (j && j.data && j.data.list) || [];
+  return list
+    .filter((v) => v.title && (v.url || v.season_id))
+    .map((v) => ({
+      t: clean(v.title).slice(0, 40),
+      u: v.url && /^https?:/.test(v.url) ? v.url : "https://www.bilibili.com/bangumi/play/ss" + v.season_id,
+      i: (v.cover || v.pic || "").replace(/^http:/, "https:"),
+    }));
+}
+
+/* ---------- 腾讯频道页 ---------- */
 const TX_BAD = new Set(["腾讯视频", "电影", "电视剧", "综艺", "动漫", "少儿", "纪录片", "首页", "会员", "频道", "更多"]);
 
 async function tencent(channel) {
@@ -39,7 +194,6 @@ async function tencent(channel) {
   const out = [];
   const seen = new Set();
 
-  // JSON-LD 里的真片名（cid -> name）
   const names = {};
   for (const m of html.matchAll(
     /"@type"\s*:\s*"Movie"[^{}]{0,400}?"name"\s*:\s*"([^"]{2,50})"[^{}]{0,400}?"url"\s*:\s*"https:\/\/v\.qq\.com\/x\/cover\/(mzc[0-9a-z]{8,16})\.html"/g
@@ -48,7 +202,6 @@ async function tencent(channel) {
     if (nm && !TX_BAD.has(nm)) names[m[2]] = nm;
   }
 
-  // 逐个 cid 锚点取封面与标题
   const reCid = /cid:"(mzc[0-9a-z]{8,16})"/g;
   let m;
   while ((m = reCid.exec(html)) && out.length < 30) {
@@ -65,27 +218,21 @@ async function tencent(channel) {
       t: name.slice(0, 42),
       u: "https://v.qq.com/x/cover/" + cid + ".html",
       i: pic.replace(/^http:/, "https:"),
-      d: "腾讯视频",
     });
   }
-
-  // 兜底：只有 JSON-LD 名字的也能出条目
   for (const cid in names) {
     if (seen.has(cid) || out.length >= 30) continue;
     seen.add(cid);
-    out.push({ t: names[cid].slice(0, 42), u: "https://v.qq.com/x/cover/" + cid + ".html", i: "", d: "腾讯视频" });
+    out.push({ t: names[cid].slice(0, 42), u: "https://v.qq.com/x/cover/" + cid + ".html", i: "" });
   }
   return out;
 }
 
-/* =========================================================
-   2. 爱奇艺：搜索接口（有 pageUrl，直接可用）
-   ========================================================= */
+/* ---------- 爱奇艺搜索 ---------- */
 async function iqiyi(keyword) {
   const txt = await req(
     "https://mesh.if.iqiyi.com/portal/lw/search/homePageV3?key=" + encodeURIComponent(keyword),
-    { Referer: "https://so.iqiyi.com/" }
-  );
+    { Referer: "https://so.iqiyi.com/" });
   const j = JSON.parse(txt);
   const out = [];
   const seen = new Set();
@@ -99,29 +246,27 @@ async function iqiyi(keyword) {
       const u = a.pageUrl.split("?")[0];
       if (t && !seen.has(u)) {
         seen.add(u);
-        const ch = clean(a.channel || "");
         out.push({
-          t, u,
+          t: t.slice(0, 40), u,
           i: a.imgH || a.img || "",
-          d: ch + (a.year ? " · " + a.year : ""),
-          _ch: /电影/.test(ch) ? "movie" : /电视剧|剧/.test(ch) ? "tv" : /综艺/.test(ch) ? "show" : /动漫|动画/.test(ch) ? "anime" : "",
+          _ch: /电影/.test(a.channel || "") ? "movie"
+            : /电视剧|剧/.test(a.channel || "") ? "tv"
+            : /综艺/.test(a.channel || "") ? "show"
+            : /动漫|动画/.test(a.channel || "") ? "anime" : "",
         });
       }
     }
-    for (const k of Object.keys(o)) if (typeof o[k] === "object") walk(o[k], d + 1);
+    for (const k of Object.keys(o)) if (o[k] && typeof o[k] === "object") walk(o[k], d + 1);
   };
   walk(j);
   return out;
 }
 
-/* =========================================================
-   3. 优酷：搜索接口（videoId → /v_show/id_xxx.html）
-   ========================================================= */
+/* ---------- 优酷搜索 ---------- */
 async function youku(keyword) {
   const txt = await req(
     "https://search.youku.com/api/search?keyword=" + encodeURIComponent(keyword) + "&page=1",
-    { Referer: "https://so.youku.com/" }
-  );
+    { Referer: "https://so.youku.com/" });
   const j = JSON.parse(txt);
   const out = [];
   const seen = new Set();
@@ -129,119 +274,67 @@ async function youku(keyword) {
     if (!o || d > 9) return;
     if (Array.isArray(o)) return o.forEach((v) => walk(v, d + 1));
     if (typeof o !== "object") return;
-    const vid = o.videoId;
-    if (vid && typeof vid === "string" && /^[A-Za-z0-9=+/]{8,}$/.test(vid) && o.title) {
-      const t = clean(o.displayName || o.title);
-      const u = "https://v.youku.com/v_show/id_" + vid + ".html";
-      if (t && !seen.has(u)) {
+    if (o.videoId && typeof o.videoId === "string" && o.title) {
+      const u = "https://v.youku.com/v_show/id_" + o.videoId + ".html";
+      if (!seen.has(u)) {
         seen.add(u);
-        out.push({
-          t, u,
-          i: o.img || o.thumb || (o.imgUrl ? "https:" + String(o.imgUrl).replace(/^\/\//, "//") : ""),
-          d: "优酷",
-        });
+        out.push({ t: clean(o.title).slice(0, 42), u, i: o.img || o.thumb || "" });
       }
     }
-    for (const k of Object.keys(o)) if (typeof o[k] === "object") walk(o[k], d + 1);
+    for (const k of Object.keys(o)) if (o[k] && typeof o[k] === "object") walk(o[k], d + 1);
   };
   walk(j);
   return out;
 }
 
 /* =========================================================
-   4. B站：PGC 影视榜（番剧/电影/纪录片/国创/电视剧/综艺）
-      比 UGC 分区榜更准：拿到的是真影视正片
-   ========================================================= */
-async function bili(seasonType) {
-  const txt = await req(
-    "https://api.bilibili.com/pgc/season/rank/web/list?season_type=" + seasonType + "&day=3",
-    { Referer: "https://www.bilibili.com/" }
-  );
-  const j = JSON.parse(txt);
-  const list =
-    (j && j.result && j.result.list) ||
-    (j && j.data && j.data.list) ||
-    [];
-  return list
-    .filter((v) => v.title && (v.url || v.season_id))
-    .map((v) => ({
-      t: clean(v.title).slice(0, 40),
-      u: v.url && /^https?:/.test(v.url)
-        ? v.url
-        : "https://www.bilibili.com/bangumi/play/ss" + v.season_id,
-      i: (v.cover || v.pic || "").replace(/^http:/, "https:"),
-      d: "B站 · " + (v.badge || v.index_show || ""),
-    }));
-}
-
-/* =========================================================
-   5. 芒果：搜索接口（多次尝试，失败则跳过）
-   ========================================================= */
-async function mgtv(keyword) {
-  const urls = [
-    "https://mobileso.bz.mgtv.com/pc/search/v1?q=" + encodeURIComponent(keyword) + "&pn=1&pc=1&sort=crisp",
-    "https://pcweb.api.mgtv.com/search?word=" + encodeURIComponent(keyword),
-    "https://mobileso.bz.mgtv.com/pc/search/v1?allowedRC=1&q=" + encodeURIComponent(keyword) + "&pn=1&pc=1&_support=10000000",
-  ];
-  for (const u of urls) {
-    try {
-      const txt = await req(u, { Referer: "https://so.mgtv.com/", Cookie: "_support=10000000; allowedRC=1" });
-      const j = JSON.parse(txt);
-      const s = JSON.stringify(j);
-      if (/"clipId"|"videoId"|listItems":\[\{/.test(s) && !/"totalHits":0/.test(s)) {
-        const out = [];
-        const seen = new Set();
-        walkMgtv(j, out, seen);
-        if (out.length) return out;
-      }
-    } catch (e) { /* 继续 */ }
-  }
-  return [];
-}
-function walkMgtv(o, out, seen, d = 0) {
-  if (!o || d > 9) return;
-  if (Array.isArray(o)) return o.forEach((v) => walkMgtv(v, out, seen, d + 1));
-  if (typeof o !== "object") return;
-  const clip = o.clipId || o.clip_id;
-  const title = o.title || o.name;
-  if (clip && title && o.url && /mgtv\.com/.test(String(o.url))) {
-    const u = String(o.url).startsWith("http") ? o.url : "https:" + o.url;
-    if (!seen.has(u)) {
-      seen.add(u);
-      out.push({ t: clean(title), u, i: o.img || o.image || o.pic || "", d: "芒果TV" });
-    }
-  }
-  for (const k of Object.keys(o)) if (typeof o[k] === "object") walkMgtv(o[k], out, seen, d + 1);
-}
-
-/* =========================================================
    主流程
    ========================================================= */
-const KEYWORDS = {
-  movie: ["电影", "热播电影", "院线电影", "高分电影"],
-  tv: ["电视剧", "热播电视剧", "国产剧", "美剧"],
-  show: ["综艺", "热播综艺", "真人秀"],
-  anime: ["动漫", "国漫", "动画电影"],
-};
-
 (async () => {
-  const result = { tencent: {}, iqiyi: {}, youku: {}, bili: {}, mgtv: {}, builtAt: new Date().toISOString().slice(0, 16).replace("T", " ") };
+  const result = {
+    builtAt: new Date().toISOString().slice(0, 16).replace("T", " "),
+    res: {}, tencent: {}, iqiyi: {}, youku: {}, bili: {}, mgtv: {},
+  };
+
+  // ---------- 资源站（主力，可直连播放） ----------
+  log("=== 资源站 ===");
+  try {
+    result.res = await fetchResources();
+  } catch (e) {
+    log("资源站抓取失败: " + e.message);
+    result.res = { movie: [], tv: [], show: [], anime: [] };
+  }
+
+  // ---------- B站 ----------
+  log("=== B站 ===");
+  const bMap = { movie: [2], tv: [5], show: [7], anime: [1, 4] };
+  for (const [cat, types] of Object.entries(bMap)) {
+    const bag = [], seen = new Set();
+    for (const st of types) {
+      try {
+        const list = await bili(st);
+        for (const it of list) if (!seen.has(it.u)) { seen.add(it.u); bag.push(it); }
+      } catch (e) { log("  bili " + st + ": " + e.message); }
+    }
+    result.bili[cat] = bag.slice(0, 30);
+    log("  bili " + cat + ": " + result.bili[cat].length);
+  }
 
   // ---------- 腾讯 ----------
-  const tMap = { movie: "movie", tv: "tv", show: "variety", anime: "anime" };
+  log("=== 腾讯 ===");
+  const tMap = { movie: "movie", tv: "tv", show: "variety", anime: "cartoon" };
   for (const [cat, ch] of Object.entries(tMap)) {
     try {
-      let list = await tencent(ch);
-      if (!list.length && ch === "anime") list = await tencent("cartoon");
+      const list = await tencent(ch);
       result.tencent[cat] = list.slice(0, 30);
-      log(`腾讯 ${cat}: ${list.length} 条`);
-    } catch (e) { log(`腾讯 ${cat} 失败: ${e.message}`); result.tencent[cat] = []; }
+      log("  tencent " + cat + ": " + result.tencent[cat].length);
+    } catch (e) { log("  tencent " + cat + ": " + e.message); result.tencent[cat] = []; }
   }
 
   // ---------- 爱奇艺 ----------
+  log("=== 爱奇艺 ===");
   for (const cat of Object.keys(KEYWORDS)) {
-    const bag = [];
-    const seen = new Set();
+    const bag = [], seen = new Set();
     for (const kw of KEYWORDS[cat]) {
       try {
         const list = await iqiyi(kw);
@@ -249,61 +342,32 @@ const KEYWORDS = {
           const okCat = it._ch === cat || (!it._ch && cat === "movie");
           if (okCat && !seen.has(it.u)) { seen.add(it.u); delete it._ch; bag.push(it); }
         }
-      } catch (e) { log(`  爱奇艺[${kw}] ${e.message}`); }
-      if (bag.length >= 20) break;
+      } catch (e) { /* ignore */ }
+      if (bag.length >= 25) break;
     }
     result.iqiyi[cat] = bag.slice(0, 30);
-    log(`爱奇艺 ${cat}: ${bag.length} 条`);
+    log("  iqiyi " + cat + ": " + result.iqiyi[cat].length);
   }
 
   // ---------- 优酷 ----------
+  log("=== 优酷 ===");
   for (const cat of Object.keys(KEYWORDS)) {
-    const bag = [];
-    const seen = new Set();
+    const bag = [], seen = new Set();
     for (const kw of KEYWORDS[cat]) {
       try {
         const list = await youku(kw);
         for (const it of list) if (!seen.has(it.u)) { seen.add(it.u); bag.push(it); }
-      } catch (e) { log(`  优酷[${kw}] ${e.message}`); }
-      if (bag.length >= 20) break;
+      } catch (e) { /* ignore */ }
+      if (bag.length >= 25) break;
     }
     result.youku[cat] = bag.slice(0, 30);
-    log(`优酷 ${cat}: ${bag.length} 条`);
+    log("  youku " + cat + ": " + result.youku[cat].length);
   }
 
-  // ---------- B站（PGC 影视榜：1番剧 2电影 3纪录片 4国创 5电视剧 7综艺） ----------
-  const bMap = { movie: [2], tv: [5], show: [7], anime: [1, 4] };
-  for (const [cat, types] of Object.entries(bMap)) {
-    const bag = [];
-    const seen = new Set();
-    for (const st of types) {
-      try {
-        const list = await bili(st);
-        for (const it of list) if (!seen.has(it.u)) { seen.add(it.u); bag.push(it); }
-      } catch (e) { log(`  B站[season_type=${st}] ${e.message}`); }
-    }
-    result.bili[cat] = bag.slice(0, 30);
-    log(`B站 ${cat}: ${bag.length} 条`);
-  }
-
-  // ---------- 芒果 ----------
-  for (const cat of Object.keys(KEYWORDS)) {
-    const bag = [];
-    const seen = new Set();
-    for (const kw of KEYWORDS[cat]) {
-      try {
-        const list = await mgtv(kw);
-        for (const it of list) if (!seen.has(it.u)) { seen.add(it.u); bag.push(it); }
-      } catch (e) { /* ignore */ }
-    }
-    result.mgtv[cat] = bag.slice(0, 30);
-    log(`芒果 ${cat}: ${bag.length} 条`);
-  }
-
-  // 统计
+  // ---------- 汇总 ----------
   const count = (o) => Object.values(o).reduce((a, b) => a + (Array.isArray(b) ? b.length : 0), 0);
   log("\n=== 汇总 ===");
-  for (const k of ["tencent", "iqiyi", "youku", "bili", "mgtv"]) log(k, count(result[k]));
+  for (const k of ["res", "bili", "tencent", "iqiyi", "youku"]) log("  " + k + ": " + count(result[k]));
 
   fs.writeFileSync("data.json", JSON.stringify(result, null, 1), "utf8");
   log("\n已写入 data.json (" + (fs.statSync("data.json").size / 1024).toFixed(1) + " KB)");

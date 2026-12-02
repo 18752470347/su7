@@ -748,6 +748,7 @@ body{
 
   /* ================= 平台 ================= */
   var PLATFORMS = [
+    { id: "res",     name: "看片",     ab: "片", color: "#7b61ff", direct: true },
     { id: "iqiyi",   name: "爱奇艺",   ab: "爱", color: "#00be06", live: true  },
     { id: "tencent", name: "腾讯视频", ab: "腾", color: "#ff6022" },
     { id: "youku",   name: "优酷",     ab: "优", color: "#1e90ff" },
@@ -791,7 +792,7 @@ body{
     sources: loadSources(),
     sel: localStorage.getItem(K.sel) || "",
     auto: localStorage.getItem(K.auto) === "1",
-    plat: localStorage.getItem(K.plat) || "bili",
+    plat: localStorage.getItem(K.plat) || "res",
     cat: localStorage.getItem(K.cat) || "movie",
     url: "", title: "",
     timer: null, tried: 0,
@@ -1171,6 +1172,12 @@ body{
   }
 
   function openPlayer(item, plat) {
+    // 自带 m3u8/mp4 直链的（资源站片单）直接本地播放，不需要任何解析源
+    if (isMediaLink(item.u)) {
+      playDirect(item.u, item.t);
+      return;
+    }
+
     S.url = item.u;
     S.title = item.t;
     S.tried = 0;
@@ -1182,16 +1189,26 @@ body{
 
     var src = curSrc();
     if (!src) {
-      setVeil("ask", "还没有解析源",
-        "点海报要经过解析接口才能播。<br>你也可以直接在原平台观看，或在「粘贴链接播放」里贴 m3u8 直链。",
+      setVeil("ask", "这个平台需要解析源",
+        "爱奇艺 / 腾讯 / 优酷 / B站 的页面链接要走解析接口。<br>" +
+        "想直接看的话，切到「看片」那个分类，那里的片源自带直链。",
         [
-          { label: "去添加", primary: true, onClick: function () { closePSheet(); openSheet(); } },
+          { label: "去看片", primary: true, onClick: function () { closePSheet(); switchPlat("res"); } },
+          { label: "去添加源", onClick: function () { closePSheet(); openSheet(); } },
           { label: "打开原平台", onClick: function () { window.open(item.u, "_blank", "noopener"); } }
         ]);
       renderPSrc();
       return;
     }
     play();
+  }
+
+  function switchPlat(id) {
+    if (!PLATFORMS.some(function (p) { return p.id === id; })) return;
+    S.plat = id;
+    localStorage.setItem(K.plat, id);
+    renderPlats(); renderCats(); load();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function renderPSrc() {
@@ -1274,7 +1291,9 @@ body{
   function ensureHls() {
     if (window.Hls || hlsLoading) return Promise.resolve(!!window.Hls);
     hlsLoading = true;
+    // 优先同源（仓库里带了 hls.min.js），失败再退 CDN
     var cdns = [
+      "hls.min.js",
       "https://cdn.bootcdn.net/ajax/libs/hls.js/1.5.13/hls.min.js",
       "https://cdn.staticfile.org/hls.js/1.5.13/hls.min.js",
       "https://unpkg.com/hls.js@1.5.13/dist/hls.min.js"
@@ -1301,45 +1320,81 @@ body{
     E.pSub.textContent = "直链播放";
     renderPSrc();
     DM.attach(url);
-    setVeil("load", "正在加载直链…", "");
 
     if (hlsInst) { try { hlsInst.destroy(); } catch (e) {} hlsInst = null; }
     var v = E.pVideo;
     E.pFrame.style.display = "none";
     E.pFrame.removeAttribute("src");
     v.style.display = "block";
+    v.onerror = null;
 
     var done = function () { E.pVeil.className = "pveil hide"; };
+    var fail = function (msg) {
+      setVeil("bad", "播放失败", msg, [
+        { label: "重试", primary: true, onClick: function () { playDirect(url, title); } }
+      ]);
+    };
 
-    if (/\.m3u8/i.test(url) && !v.canPlayType("application/vnd.apple.mpegurl")) {
-      ensureHls().then(function (ok) {
-        if (ok && window.Hls && window.Hls.isSupported()) {
-          hlsInst = new window.Hls({ maxBufferLength: 30 });
-          hlsInst.loadSource(url);
-          hlsInst.attachMedia(v);
-          hlsInst.on(window.Hls.Events.MANIFEST_PARSED, function () { v.play().catch(function () {}); done(); });
-          hlsInst.on(window.Hls.Events.ERROR, function (_, d) {
-            if (d && d.fatal) {
-              setVeil("bad", "直链播放失败", "可能是 m3u8 需要防盗链，或分片跨域被拒。", [
-                { label: "重试", primary: true, onClick: function () { playDirect(url, title); } }
-              ]);
-            }
-          });
-        } else {
-          v.src = url;
-          v.play().catch(function () {});
-          done();
-        }
-      });
-    } else {
+    var clean = String(url).split("?")[0];
+    var isM3u8 = /\.m3u8$/i.test(clean);
+    var isMp4 = /\.(mp4|flv)$/i.test(clean);
+
+    // mp4 / flv：直接交给原生
+    if (isMp4) {
+      E.pSub.textContent = "直链播放 · " + clean.split(".").pop().toUpperCase();
       v.src = url;
       v.onloadedmetadata = done;
-      v.onerror = function () {
-        setVeil("bad", "直链播放失败", "该地址可能不允许跨域播放，或格式不支持。");
-      };
+      v.onerror = function () { fail("这个视频地址打不开，可能限制跨域或已失效。"); };
       v.play().catch(function () {});
       setTimeout(done, 2500);
+      return;
     }
+
+    // m3u8：先上 hls.js。注意 Chrome 的 canPlayType 会返回 "maybe" 骗人，
+    // 不能拿它当判断依据，否则会走原生分支然后报 MEDIA_ERR_SRC_NOT_SUPPORTED(4)
+    setVeil("load", "正在加载播放器…", hlsLoading ? "hls.js 加载中" : "");
+
+    ensureHls().then(function (ok) {
+      if (ok && window.Hls && window.Hls.isSupported()) {
+        hlsInst = new window.Hls({
+          maxBufferLength: 30,
+          manifestLoadingTimeOut: 15000,
+          manifestLoadingMaxRetry: 2,
+          fragLoadingMaxRetry: 3,
+        });
+        hlsInst.loadSource(url);
+        hlsInst.attachMedia(v);
+        hlsInst.on(window.Hls.Events.MANIFEST_PARSED, function () {
+          v.play().catch(function () {});
+          done();
+        });
+        hlsInst.on(window.Hls.Events.ERROR, function (_, d) {
+          if (!d || !d.fatal) return;
+          if (d.type === "networkError") {
+            fail("m3u8 或分片加载失败，可能失效了，换一个片源试试。");
+          } else {
+            fail("解码失败：" + (d.details || d.type));
+          }
+        });
+        // 兜底：10 秒还没出画面就提示
+        setTimeout(function () {
+          if (E.pVeil.classList.contains("hide")) return;
+          if (v.readyState === 0) fail("这个 m3u8 拉不到数据，可能已失效。");
+        }, 10000);
+        return;
+      }
+
+      // hls.js 不可用，退回原生（Safari / iOS 支持）
+      if (v.canPlayType("application/vnd.apple.mpegurl")) {
+        v.src = url;
+        v.onloadedmetadata = done;
+        v.play().catch(function () {});
+        setTimeout(done, 3000);
+        return;
+      }
+
+      fail("当前浏览器不支持 HLS 播放。请用 Safari，或换一个 mp4 片源。");
+    });
   }
 
   /* ================= 弹幕 ================= */
@@ -1811,7 +1866,7 @@ body{
     if (!localStorage.getItem(K.dmOn)) localStorage.setItem(K.dmOn, "1");
     paintDm(); syncFields();
 
-    if (!PLATFORMS.some(function (p) { return p.id === S.plat; })) S.plat = "bili";
+    if (!PLATFORMS.some(function (p) { return p.id === S.plat; })) S.plat = "res";
     if (!CATS.some(function (c) { return c.id === S.cat; })) S.cat = "movie";
     if (!srcById(S.sel)) S.sel = (S.sources[0] || {}).id || "";
 
