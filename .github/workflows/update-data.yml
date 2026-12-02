@@ -1,10 +1,15 @@
-name: Update data
+﻿name: Update data
 
 on:
   schedule:
     # 每 6 小时自动抓一次（UTC）
     - cron: "0 */6 * * *"
   workflow_dispatch: # 也可以在 Actions 页面手动点
+  push:
+    # 抓取脚本或本文件变动时立刻跑一次
+    paths:
+      - "build-data.js"
+      - ".github/workflows/update-data.yml"
 
 permissions:
   contents: write
