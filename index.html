@@ -1352,21 +1352,37 @@ body{
 
     // m3u8：先上 hls.js。注意 Chrome 的 canPlayType 会返回 "maybe" 骗人，
     // 不能拿它当判断依据，否则会走原生分支然后报 MEDIA_ERR_SRC_NOT_SUPPORTED(4)
-    setVeil("load", "正在加载播放器…", hlsLoading ? "hls.js 加载中" : "");
+    setVeil("load", "正在加载…", "首次播放要缓冲几秒");
 
     ensureHls().then(function (ok) {
       if (ok && window.Hls && window.Hls.isSupported()) {
         hlsInst = new window.Hls({
-          maxBufferLength: 30,
+          maxBufferLength: 12,          // 少缓冲一点，更快出画面
+          maxMaxBufferLength: 30,
           manifestLoadingTimeOut: 15000,
           manifestLoadingMaxRetry: 2,
-          fragLoadingMaxRetry: 3,
+          fragLoadingMaxRetry: 4,
+          startLevel: -1,               // 自动选码率，弱网先给低清
         });
         hlsInst.loadSource(url);
         hlsInst.attachMedia(v);
-        hlsInst.on(window.Hls.Events.MANIFEST_PARSED, function () {
-          v.play().catch(function () {});
+
+        // 真正出画面才收遮罩，否则用户会看到黑屏不知道在干嘛
+        var revealed = false;
+        var reveal = function () {
+          if (revealed) return;
+          revealed = true;
           done();
+        };
+        v.addEventListener("playing", reveal);
+        v.addEventListener("canplaythrough", reveal);
+        v.addEventListener("loadeddata", function () {
+          if (v.readyState >= 2) reveal();
+        });
+
+        hlsInst.on(window.Hls.Events.MANIFEST_PARSED, function () {
+          setVeil("load", "正在缓冲…", "已拿到片源，正在加载画面");
+          v.play().catch(function () {});
         });
         hlsInst.on(window.Hls.Events.ERROR, function (_, d) {
           if (!d || !d.fatal) return;
@@ -1376,11 +1392,14 @@ body{
             fail("解码失败：" + (d.details || d.type));
           }
         });
-        // 兜底：10 秒还没出画面就提示
+
+        // 兜底：12 秒还没画面，说明这个源有问题
         setTimeout(function () {
-          if (E.pVeil.classList.contains("hide")) return;
-          if (v.readyState === 0) fail("这个 m3u8 拉不到数据，可能已失效。");
-        }, 10000);
+          if (revealed) return;
+          if (v.readyState === 0) {
+            fail("这个片源 12 秒没有响应，可能已失效，换一个看看。");
+          }
+        }, 12000);
         return;
       }
 
