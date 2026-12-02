@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-02 14:05",
+ "builtAt": "2026-12-02 14:09",
  "res": {
   "movie": [
    {
@@ -367,6 +367,24 @@
     "from": "rycj"
    },
    {
+    "t": "时尚战争",
+    "u": "https://svip.ryiplay21.com/20261111/1801_8d40a632/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261111-1/7ccc5f9a252e262b8430eb932403509e.webp",
+    "r": "更新至08期",
+    "y": "2026",
+    "g": "日韩综艺",
+    "from": "rycj"
+   },
+   {
+    "t": "非去不可的喀纳斯",
+    "u": "https://svip.ryiplay21.com/20261202/2607_536da30e/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261202-1/b4cec1e3b15ed6263795231750df24d3.jpg",
+    "r": "更新至20261201期",
+    "y": "2026",
+    "g": "大陆综艺",
+    "from": "rycj"
+   },
+   {
     "t": "跟着书本去旅行",
     "u": "https://cdn.ryplay11.com/20240929/1356_292041c9/index.m3u8",
     "i": "https://ry-pic.com/upload/vod/20240929-1/f6f0bf32e86c1bfc86437a51572bad10.jpg",
@@ -394,11 +412,83 @@
     "from": "rycj"
    },
    {
+    "t": "音乐缘计划3（加更版）",
+    "u": "https://svip.ryiplay21.com/20261030/1350_d9b8c769/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261107-1/d3177337ea072b2783ba3fcb951f63d3.webp",
+    "r": "更新至20261202期",
+    "y": "2026",
+    "g": "大陆综艺",
+    "from": "rycj"
+   },
+   {
+    "t": "当家爸爸的聚会2",
+    "u": "https://svip.ryiplay21.com/20261018/798_b8046b64/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261018-1/7349fee19bd2df156cb10429caa0b114.webp",
+    "r": "更新至20261202期",
+    "y": "2026",
+    "g": "大陆综艺",
+    "from": "rycj"
+   },
+   {
+    "t": "杨澜访谈录2026",
+    "u": "https://svip.ryiplay21.com/20261125/2336_b1350b83/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261125-1/6289a934ee0356c6d08aeeed352cea23.webp",
+    "r": "更新至20261202期",
+    "y": "2026",
+    "g": "大陆综艺",
+    "from": "rycj"
+   },
+   {
+    "t": "爱的修学旅行第二季",
+    "u": "https://svip.ryiplay21.com/20261021/928_0a7d95a7/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261021-1/7ed0093316b024d941d6a7ae42890084.jpg",
+    "r": "更新至20261202期",
+    "y": "2026",
+    "g": "大陆综艺",
+    "from": "rycj"
+   },
+   {
+    "t": "偏爱之恋2（加更版）",
+    "u": "https://svip.ryiplay21.com/20261021/922_f6eff4be/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261021-1/ca2953f7f88b988ecd8ed06f8e26da0e.webp",
+    "r": "更新至20261202期",
+    "y": "2026",
+    "g": "大陆综艺",
+    "from": "rycj"
+   },
+   {
     "t": "戏咖北鼻",
     "u": "https://cdn.ryplay10.com/20241223/34154_d0da8324/index.m3u8",
     "i": "https://pic.ry-pic.com/upload/vod/20241223-1/ed05949ce3e565fb6b902c063eef8673.jpg",
     "r": "更新至20261202期",
     "y": "2024",
+    "g": "大陆综艺",
+    "from": "rycj"
+   },
+   {
+    "t": "听，谁在唱歌第2季（加更版）",
+    "u": "https://svip.ryiplay21.com/20261014/662_1de181ef/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261014-1/ca33424ee5c415b9ae5af6eab9f9becf.webp",
+    "r": "更新至20261202期",
+    "y": "2026",
+    "g": "大陆综艺",
+    "from": "rycj"
+   },
+   {
+    "t": "趁热打铁",
+    "u": "https://svip.ryiplay21.com/20261111/1788_4639fc84/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261111-1/072d11bf9916f1b1f5069a24a33930a2.webp",
+    "r": "更新至20261202期",
+    "y": "2026",
+    "g": "大陆综艺",
+    "from": "rycj"
+   },
+   {
+    "t": "日落时分说爱你2（加更版）",
+    "u": "https://svip.ryiplay21.com/20261115/1952_eb12c87b/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261115-1/dc518dc7395ad798876da177d0ca5c13.webp",
+    "r": "更新至20261202期",
+    "y": "2026",
     "g": "大陆综艺",
     "from": "rycj"
    },
@@ -412,11 +502,38 @@
     "from": "rycj"
    },
    {
+    "t": "恢单N母单2",
+    "u": "https://svip.ryiplay21.com/20261104/1500_c85c74b4/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261104-1/7aea98f6da4a959a01eeb307b4803e2e.png",
+    "r": "更新至055期",
+    "y": "2026",
+    "g": "日韩综艺",
+    "from": "rycj"
+   },
+   {
+    "t": "偏爱之恋2",
+    "u": "https://svip.ryiplay21.com/20261020/889_ea84f6b7/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261020-1/3b3178eccc0c020da1f49640cbe27bae.webp",
+    "r": "更新至20261202期",
+    "y": "2026",
+    "g": "大陆综艺",
+    "from": "rycj"
+   },
+   {
     "t": "11点热吵店",
     "u": "https://cdn.ryplay11.com/20240926/637_2abd5c80/index.m3u8",
     "i": "https://ry-pic.com/upload/vod/20240928-1/b556b7cd1c17c08b32628bebe545fa54.jpg",
     "r": "更新至20261201期",
     "y": "2020",
+    "g": "港台综艺",
+    "from": "rycj"
+   },
+   {
+    "t": "百分百娱乐",
+    "u": "https://svip.ryiplay21.com/20261113/1865_71f16c18/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261113-1/a29bc3f73584682f4d6b118865ae18a6.webp",
+    "r": "更新至20261130期",
+    "y": "2026",
     "g": "港台综艺",
     "from": "rycj"
    },
@@ -475,137 +592,20 @@
     "from": "rycj"
    },
    {
+    "t": "跟风旅行团",
+    "u": "https://svip.ryiplay21.com/20261117/2000_8b1611d6/index.m3u8",
+    "i": "https://pic.ry-pic.com/upload/vod/20261117-1/b759d75e2dfd851a8ac5f1d5b054eb3c.webp",
+    "r": "更新至12期",
+    "y": "2026",
+    "g": "港台综艺",
+    "from": "rycj"
+   },
+   {
     "t": "罗英锡的吵吵闹闹",
     "u": "https://cdn.ryplay10.com/20250412/39522_9138d0b8/index.m3u8",
     "i": "https://pic.ry-pic.com/upload/vod/20250412-1/91ae4e6534390d2dcd8aebba516227f0.webp",
     "r": "更新至20261201期",
     "y": "2023",
-    "g": "日韩综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "娱乐百分百",
-    "u": "https://cdn.ryplay11.com/20240926/641_7f8d7618/index.m3u8",
-    "i": "https://ry-pic.com/upload/vod/20240928-1/ed852114e73fac4703ef3338e068007d.jpg",
-    "r": "更新至20261201期",
-    "y": "1997",
-    "g": "港台综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "闹着玩",
-    "u": "https://cdn.ryplay11.com/20240927/864_fc503710/index.m3u8",
-    "i": "https://img.lzzyimg.com/upload/vod/20221206-1/961c011ecc319c7cd31a4df3bfbde96d.jpg",
-    "r": "更新至20261130期",
-    "y": "2022",
-    "g": "港台综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "综艺大集合",
-    "u": "https://cdn.ryplay11.com/20240930/1568_ce10e91b/index.m3u8",
-    "i": "https://ry-pic.com/upload/vod/20241001-1/b282270a1c609446d9a055f15f9234cd.jpg",
-    "r": "更新至20261129期",
-    "y": "2001",
-    "g": "港台综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "我在中国当农人第三季",
-    "u": "https://cdn.ryplay12.com/20260928/42047_3bcb19f5/index.m3u8",
-    "i": "https://pic.ry-pic.com/upload/vod/20260928-1/5eb591e99e2b87a4ffe3c4681014a437.jpg",
-    "r": "更新至20261130期",
-    "y": "2026",
-    "g": "大陆综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "两天一夜第四季",
-    "u": "https://cdn.ryplay11.com/20240930/1546_018e5271/index.m3u8",
-    "i": "https://ry-pic.com/upload/vod/20241001-1/8a7f5481c984b2353e640280d48d75ed.jpg",
-    "r": "更新至20261129期",
-    "y": "2019",
-    "g": "日韩综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "我家的熊孩子",
-    "u": "https://cdn.ryplay11.com/20240930/1544_a2e6177c/index.m3u8",
-    "i": "https://ry-pic.com/upload/vod/20241001-1/54fdc8defe935a68e5ea8ed9177431d8.jpg",
-    "r": "更新至20261129期",
-    "y": "2016",
-    "g": "日韩综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "Running Man",
-    "u": "https://cdn.ryplay11.com/20240930/1543_e77c4196/index.m3u8",
-    "i": "https://ry-pic.com/upload/vod/20241001-1/9337680341d6668b7c7fcd788466d550.jpg",
-    "r": "更新至20261129期",
-    "y": "2010",
-    "g": "日韩综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "J Music",
-    "u": "https://cdn7.ryplay7.com/20241023/5655_6d84137b/index.m3u8",
-    "i": "https://pic.ry-pic.com/upload/vod/20241023-1/425adc8651b99a0a61a50139c9b1058a.webp",
-    "r": "更新至20261129期",
-    "y": "2023",
-    "g": "港台综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "全知干预视角",
-    "u": "https://cdn.ryplay11.com/20240930/1545_5b8723ba/index.m3u8",
-    "i": "https://ry-pic.com/upload/vod/20241001-1/7c9685fddc9f5391f9996fbb1c967f05.jpg",
-    "r": "更新至20261128期",
-    "y": "2017",
-    "g": "日韩综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "饥饿游戏台综",
-    "u": "https://cdn.ryplay11.com/20240930/1541_b4daa509/index.m3u8",
-    "i": "https://ry-pic.com/upload/vod/20241001-1/e32ef8d457425163ce42219f76fd20f1.jpg",
-    "r": "更新至20261129期",
-    "y": "2016",
-    "g": "港台综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "台湾第一等",
-    "u": "https://cdn.ryplay11.com/20240929/1347_65c32c9d/index.m3u8",
-    "i": "https://ry-pic.com/upload/vod/20240929-1/e848b79395929bf69a4565c2177fde0c.jpg",
-    "r": "更新至20261129期",
-    "y": "2019",
-    "g": "港台综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "超级红人榜",
-    "u": "https://cdn.ryplay11.com/20240930/1542_abc65a5f/index.m3u8",
-    "i": "https://ry-pic.com/upload/vod/20241001-1/c253aa07022c193971e90ab33ff90a89.jpg",
-    "r": "更新至20261129期",
-    "y": "2010",
-    "g": "港台综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "拜托了冰箱2",
-    "u": "https://cdn.ryplay10.com/20241215/33762_b79a1863/index.m3u8",
-    "i": "https://pic.ry-pic.com/upload/vod/20241216-1/b253b073b7012ccd440c87da066acdba.png",
-    "r": "更新至99期",
-    "y": "2024",
-    "g": "日韩综艺",
-    "from": "rycj"
-   },
-   {
-    "t": "惊人的星期六",
-    "u": "https://cdn.ryplay11.com/20240929/1377_892f1384/index.m3u8",
-    "i": "https://ry-pic.com/upload/vod/20240929-1/bcee19e9c2488b8196fc42ada5f2c180.jpg",
-    "r": "更新至20261128期",
-    "y": "2018",
     "g": "日韩综艺",
     "from": "rycj"
    }
@@ -901,9 +901,9 @@
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc0020049e46wy1774950141151/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "这杨戬简直国漫武力天花板",
-    "u": "https://v.qq.com/x/cover/mzc00200iivbt9k.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200iivbt9k1793874412508/0?imageMogr2/thumbnail/175x"
+    "t": "小黄人萌力天团进军好莱坞",
+    "u": "https://v.qq.com/x/cover/mzc002001rony4h.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002001rony4h1792505193700/0?imageMogr2/thumbnail/175x"
    },
    {
     "t": "朱一龙檀健次梁家辉博弈",
@@ -911,39 +911,39 @@
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002000s9f77y1792674209205/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "荷兰弟升级蜘蛛新能力！",
-    "u": "https://v.qq.com/x/cover/mzc0020062b3p6v.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc0020062b3p6v1793949160927/0?imageMogr2/thumbnail/175x"
+    "t": "这杨戬简直国漫武力天花板",
+    "u": "https://v.qq.com/x/cover/mzc00200iivbt9k.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200iivbt9k1793874412508/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "星爷归来！张小斐热巴燃爆球场",
-    "u": "https://v.qq.com/x/cover/mzc00200in5doq6.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200in5doq61792505193294/0?imageMogr2/thumbnail/175x"
-   },
-   {
-    "t": "四代打星齐聚热血江湖",
-    "u": "https://v.qq.com/x/cover/mzc00200gag6dkh.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200gag6dkh1782148111066/0?imageMogr2/thumbnail/175x"
-   },
-   {
-    "t": "《寒战》系列十年回归之作",
-    "u": "https://v.qq.com/x/cover/mzc00200epkca39.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200epkca391792505195402/0?imageMogr2/thumbnail/175x"
-   },
-   {
-    "t": "于谦梁家辉飙戏，老警死磕金融大鳄",
-    "u": "https://v.qq.com/x/cover/mzc00200bzvkefa.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200bzvkefa1792905095437/0?imageMogr2/thumbnail/175x"
-   },
-   {
-    "t": "汤姆汉克斯化身舰长血战大西洋",
-    "u": "https://v.qq.com/x/cover/mzc00200bzpvilo.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200bzpvilo1793713850079/0?imageMogr2/thumbnail/175x"
+    "t": "代露娃唐诗逸双姝智斗古画局中局",
+    "u": "https://v.qq.com/x/cover/mzc00200h07e1qo.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200h07e1qo1792505196458/0?imageMogr2/thumbnail/175x"
    },
    {
     "t": "燃爆！潘多拉海陆空大混战看爽了",
     "u": "https://v.qq.com/x/cover/mzc00200hina79f.html",
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200hina79f1753718793186/0?imageMogr2/thumbnail/175x"
+   },
+   {
+    "t": "一纸侨批读懂阿嬷的温柔",
+    "u": "https://v.qq.com/x/cover/mzc00200akz77fk.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200akz77fk1790780702070/0?imageMogr2/thumbnail/175x"
+   },
+   {
+    "t": "高司令太空邂逅外星萌友",
+    "u": "https://v.qq.com/x/cover/mzc00200vs8995d.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200vs8995d1792505196458/0?imageMogr2/thumbnail/175x"
+   },
+   {
+    "t": "玩具界遭遇科技革命！",
+    "u": "https://v.qq.com/x/cover/mzc002001wyptl3.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002001wyptl31793340084637/0?imageMogr2/thumbnail/175x"
+   },
+   {
+    "t": "白客张若昀爆笑整顿职场",
+    "u": "https://v.qq.com/x/cover/mzc0020042zp1r8.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc0020042zp1r81792505194790/0?imageMogr2/thumbnail/175x"
    }
   ],
   "tv": [
@@ -958,9 +958,9 @@
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200p1ilkw31791453831333/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "人性！全家分拆迁款瞒着儿媳？",
-    "u": "https://v.qq.com/x/cover/mzc002006266llu.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002006266llu1794471075049/0?imageMogr2/thumbnail/175x"
+    "t": "上升筹码！底层丫鬟爆改高门当主母",
+    "u": "https://v.qq.com/x/cover/mzc00200803dr6b.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200803dr6b1788322341613/0?imageMogr2/thumbnail/175x"
    },
    {
     "t": "张艺谋监制！顶级阵容，必看大戏！放羊娃改写命运逆袭巨星！",
@@ -968,9 +968,14 @@
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002009g0nh881777530334244/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "信息量爆炸！血脉亲缘抵不过权欲",
-    "u": "https://v.qq.com/x/cover/mzc002001w361jz.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002001w361jz1756623937698/0?imageMogr2/thumbnail/175x"
+    "t": "黄金现世！寻金之人皆成厉鬼？",
+    "u": "https://v.qq.com/x/cover/mzc002001tyxcdm.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002001tyxcdm1787278195234/0?imageMogr2/thumbnail/175x"
+   },
+   {
+    "t": "发财！郭京飞任素汐爆改穷酸命",
+    "u": "https://v.qq.com/x/cover/mzc00200s1uw6ca.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200s1uw6ca1761548771053/0?imageMogr2/thumbnail/175x"
    },
    {
     "t": "狄仁杰探刺激诡案高能捉凶",
@@ -978,29 +983,29 @@
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200lpwbono1761539693795/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "上升筹码！底层丫鬟爆改高门当主母",
-    "u": "https://v.qq.com/x/cover/mzc00200803dr6b.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200803dr6b1788322341613/0?imageMogr2/thumbnail/175x"
+    "t": "高叶韩东君律政欢喜冤家",
+    "u": "https://v.qq.com/x/cover/mzc002004k31fxg.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002004k31fxg1792120818540/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "等来了！国民军旅团全员归队",
-    "u": "https://v.qq.com/x/cover/mzc00200y5rv6us.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200y5rv6us1784560443861/0?imageMogr2/thumbnail/175x"
+    "t": "人性！全家分拆迁款瞒着儿媳？",
+    "u": "https://v.qq.com/x/cover/mzc002006266llu.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002006266llu1794471075049/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "何冰杨立新飙戏，演绎救国传奇",
-    "u": "https://v.qq.com/x/cover/mzc00200vz2vmob.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200vz2vmob1784388767032/0?imageMogr2/thumbnail/175x"
+    "t": "野！李现李一桐拆奇诡骗局",
+    "u": "https://v.qq.com/x/cover/mzc00200j47k5l3.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200j47k5l31789091684806/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "檀健次王楚然雷霆爆笑开局",
-    "u": "https://v.qq.com/x/cover/mzc00200376netq.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200376netq1781057281576/0?imageMogr2/thumbnail/175x"
+    "t": "泄密大案！王凯彭昱畅抓间谍",
+    "u": "https://v.qq.com/x/cover/mzc00200jtsx0ds.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200jtsx0ds1767925695018/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "娱乐圈致命游戏刺激上演",
-    "u": "https://v.qq.com/x/cover/mzc0020005aceo2.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc0020005aceo21793329107650/0?imageMogr2/thumbnail/175x"
+    "t": "全员蜕变，口碑续作！赵又廷毛晓彤金世佳原班人马直面难题！",
+    "u": "https://v.qq.com/x/cover/mzc00200whxf2zp.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200whxf2zp1781662323123/0?imageMogr2/thumbnail/175x"
    },
    {
     "t": "顶颜古偶堂堂来袭！绝色侯爷爱上杀猪妹，假结婚甜成真夫妻了！",
@@ -1008,19 +1013,14 @@
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200djsz2lc1772791368678/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "精分孤女X轮椅战神先婚后爱，双强复仇宿命情深！",
-    "u": "https://v.qq.com/x/cover/mzc00200mxo428o.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200mxo428o1782445119490/0?imageMogr2/thumbnail/175x"
+    "t": "爆笑！贾冰田嘉瑞抽象追逃",
+    "u": "https://v.qq.com/x/cover/mzc00200tgcz1s0.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200tgcz1s01777518847814/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "又美又强！400岁灵主一袭红衣solo全场",
-    "u": "https://v.qq.com/x/cover/mzc00200wm1zlyh.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200wm1zlyh1774660531214/0?imageMogr2/thumbnail/175x"
-   },
-   {
-    "t": "卧底入狱！刑警破犯罪黑幕",
-    "u": "https://v.qq.com/x/cover/mzc00200kpo6uxt.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200kpo6uxt1789890513396/0?imageMogr2/thumbnail/175x"
+    "t": "信息量爆炸！血脉亲缘抵不过权欲",
+    "u": "https://v.qq.com/x/cover/mzc002001w361jz.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002001w361jz1756623937698/0?imageMogr2/thumbnail/175x"
    }
   ],
   "show": [
@@ -1040,24 +1040,29 @@
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200r0w51xd1794823397312/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "收官宴·推团相约第5季再见",
-    "u": "https://v.qq.com/x/cover/mzc00200u2ay1kj.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200u2ay1kj1779161992176/0?imageMogr2/thumbnail/175x"
+    "t": "柏涵辣评星星发型当场挨掐",
+    "u": "https://v.qq.com/x/cover/mzc002003kpyd2m.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002003kpyd2m1787113719398/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "德云前传→于谦变岳岳保安",
-    "u": "https://v.qq.com/x/cover/mzc002003m81vxv.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002003m81vxv1737106582710/0?imageMogr2/thumbnail/175x"
+    "t": "柳周封神告白！公布恋恋笔记本",
+    "u": "https://v.qq.com/x/cover/mzc00200x8zylq0.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200x8zylq01779587914082/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "陈赫的脑回路开始运转，恍然大悟猜对正确答案",
-    "u": "https://v.qq.com/x/cover/mzc002003s7kptv.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002003s7kptv1752823470710/0?imageMogr2/thumbnail/175x"
+    "t": "这才是恋综史上最伟大的一见钟情吧！",
+    "u": "https://v.qq.com/x/cover/mzc00200v0n4x57.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200v0n4x571773143915673/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "傻子赛道也开始细分了！雷淞然走进傻子赛道",
-    "u": "https://v.qq.com/x/cover/mzc002004l7dytn.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002004l7dytn1758592523559/0?imageMogr2/thumbnail/175x"
+    "t": "纯礼返回路上看星星，如果路再长一点就好啦",
+    "u": "https://v.qq.com/x/cover/mzc00200qh3fqb7.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200qh3fqb71770798718247/0?imageMogr2/thumbnail/175x"
+   },
+   {
+    "t": "章子怡演高启强碾压短剧男神",
+    "u": "https://v.qq.com/x/cover/mzc002009pn2c2r.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002009pn2c2r1739152763452/0?imageMogr2/thumbnail/175x"
    },
    {
     "t": "热血番！时代少年团逆风迎战",
@@ -1065,29 +1070,19 @@
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200h90vcfw1747889675153/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "年度压轴喜剧竞演",
-    "u": "https://v.qq.com/x/cover/mzc00200945sdus.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200945sdus1729917911923/0?imageMogr2/thumbnail/175x"
+    "t": "陈梦吉救七舅是中国近代史的开端？",
+    "u": "https://v.qq.com/x/cover/mzc002004l7dytn.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002004l7dytn1758592523559/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "爆笑！李乃文王宝强满地爬",
-    "u": "https://v.qq.com/x/cover/mzc00200kjge0sk.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200kjge0sk1755667868420/0?imageMogr2/thumbnail/175x"
+    "t": "谢霆锋细品！臭豆腐迎战麻婆豆腐",
+    "u": "https://v.qq.com/x/cover/mzc00200lk7yd24.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200lk7yd241785288478640/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "犹豫就会败北！于洋犹豫了2秒导致集体被大水冲",
-    "u": "https://v.qq.com/x/cover/mzc00200cfpjcdx.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200cfpjcdx1756367022017/0?imageMogr2/thumbnail/175x"
-   },
-   {
-    "t": "胜子自认一切尽在掌握，哥哥锐评：你是“懂王”",
-    "u": "https://v.qq.com/x/cover/mzc00200rjf8e2n.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200rjf8e2n1731901526148/0?imageMogr2/thumbnail/175x"
-   },
-   {
-    "t": "姚晓棠释放心绪，吉克隽逸秀高音",
-    "u": "https://v.qq.com/x/cover/mzc002005uvqv8o.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002005uvqv8o1788341387448/0?imageMogr2/thumbnail/175x"
+    "t": "御姐写情书金句频出，弟弟：好会写",
+    "u": "https://v.qq.com/x/cover/mzc00200ue6yh8n.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200ue6yh8n1761213067912/0?imageMogr2/thumbnail/175x"
    },
    {
     "t": "更新·余宇涵体验带娃累到想变回小孩",
@@ -1095,24 +1090,29 @@
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200fjncqpk1773735811159/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "蔡少芬怀疑蓝盈莹是金国卧底，塑料姐妹情实锤了",
-    "u": "https://v.qq.com/x/cover/mzc00200qcnvjcr.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200qcnvjcr1722411112431/0?imageMogr2/thumbnail/175x"
+    "t": "大学硕士为求职做AI小程序",
+    "u": "https://v.qq.com/x/cover/mzc002008qqshav.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002008qqshav1788942310878/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "柏涵辣评星星发型当场挨掐",
-    "u": "https://v.qq.com/x/cover/mzc002003kpyd2m.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002003kpyd2m1787113719398/0?imageMogr2/thumbnail/175x"
+    "t": "型男走秀甜美直球追爱",
+    "u": "https://v.qq.com/x/cover/mzc0020090vsvgs.html",
+    "i": "https://puui.qpic.cn/vcover_hz_pic/0/mzc0020090vsvgs1657702232103/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "维威身体亮 “红灯”，不如老年人引热议",
-    "u": "https://v.qq.com/x/cover/mzc00200cr578d5.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200cr578d51715591212981/0?imageMogr2/thumbnail/175x"
+    "t": "冠军诞生！小奇给妈妈写诗周深泪目",
+    "u": "https://v.qq.com/x/cover/mzc00200tzs7ig5.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200tzs7ig51782273254435/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "少年海岛度假惨遭“袭击”？",
-    "u": "https://v.qq.com/x/cover/mzc00200mpx9q86.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200mpx9q861785760562007/0?imageMogr2/thumbnail/175x"
+    "t": "年度压轴喜剧竞演",
+    "u": "https://v.qq.com/x/cover/mzc00200945sdus.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200945sdus1729917911923/0?imageMogr2/thumbnail/175x"
+   },
+   {
+    "t": "陈赫的脑回路开始运转，恍然大悟猜对正确答案",
+    "u": "https://v.qq.com/x/cover/mzc002003s7kptv.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002003s7kptv1752823470710/0?imageMogr2/thumbnail/175x"
    }
   ],
   "anime": [
@@ -1127,14 +1127,9 @@
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200r0e75sq1795744550537/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "窥涅在即！因果圆满引天劫",
-    "u": "https://v.qq.com/x/cover/mzc00200aaogpgh.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200aaogpgh1795928479831/0?imageMogr2/thumbnail/175x"
-   },
-   {
-    "t": "魂族夺玉阴谋引爆古界危机",
-    "u": "https://v.qq.com/x/cover/mzc0020027yzd9e.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc0020027yzd9e1794632472834/0?imageMogr2/thumbnail/175x"
+    "t": "张小凡与魔教圣使反目",
+    "u": "https://v.qq.com/x/cover/mzc00200w9z1axf.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200w9z1axf1795680260667/0?imageMogr2/thumbnail/175x"
    },
    {
     "t": "接档斗破！看林动师兄壮我道宗",
@@ -1142,9 +1137,14 @@
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002006ukshj81795873605071/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "大反派被夺舍？天天发疯抓水母",
-    "u": "https://v.qq.com/x/cover/mzc002000iis17y.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002000iis17y1786620816404/0?imageMogr2/thumbnail/175x"
+    "t": "窥涅在即！因果圆满引天劫",
+    "u": "https://v.qq.com/x/cover/mzc00200aaogpgh.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200aaogpgh1795928479831/0?imageMogr2/thumbnail/175x"
+   },
+   {
+    "t": "病娇萝莉强制爱，道长别逃",
+    "u": "https://v.qq.com/x/cover/mzc002003rjkqlk.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002003rjkqlk1795588821528/0?imageMogr2/thumbnail/175x"
    },
    {
     "t": "黑暗动乱将至？叶凡探紫山",
@@ -1152,19 +1152,19 @@
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200n53vkqc1781928899834/0?imageMogr2/thumbnail/175x"
    },
    {
-    "t": "扫荡黑市！紫金葫芦吸匕首",
-    "u": "https://v.qq.com/x/cover/mzc002001zvj4ts.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc002001zvj4ts1795838257796/0?imageMogr2/thumbnail/175x"
+    "t": "禁止捂嘴！憋说话吻我",
+    "u": "https://v.qq.com/x/cover/mzc00200939kix6.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200939kix61795744271854/0?imageMogr2/thumbnail/175x"
+   },
+   {
+    "t": "魂族夺玉阴谋引爆古界危机",
+    "u": "https://v.qq.com/x/cover/mzc0020027yzd9e.html",
+    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc0020027yzd9e1794632472834/0?imageMogr2/thumbnail/175x"
    },
    {
     "t": "连战三场，敌人硬着头皮上",
     "u": "https://v.qq.com/x/cover/mzc00200xf3rir6.html",
     "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200xf3rir61795773057878/0?imageMogr2/thumbnail/175x"
-   },
-   {
-    "t": "张小凡与魔教圣使反目",
-    "u": "https://v.qq.com/x/cover/mzc00200w9z1axf.html",
-    "i": "https://vcover-hz-pic.puui.qpic.cn/vcover_hz_pic/0/mzc00200w9z1axf1795680260667/0?imageMogr2/thumbnail/175x"
    }
   ]
  },
@@ -1378,11 +1378,6 @@
     "i": "http://pic1.iqiyipic.com/image/20241108/be/5b/a_100552747_m_601_m12.jpg"
    },
    {
-    "t": "关于唐医生的一切",
-    "u": "http://www.iqiyi.com/v_1hwf5bxllz0.html",
-    "i": "http://pic9.iqiyipic.com/image/20260529/32/4e/a_100459413_m_601_m7.jpg"
-   },
-   {
     "t": "伪装者TV版",
     "u": "http://www.iqiyi.com/v_19rro58axk.html",
     "i": "http://pic6.iqiyipic.com/image/20240118/7f/a5/a_100010172_m_601_m18.jpg"
@@ -1406,6 +1401,11 @@
     "t": "人间正道是沧桑",
     "u": "http://www.iqiyi.com/v_19rrj5qyx8.html",
     "i": "http://pic2.iqiyipic.com/image/20220901/52/25/a_50000182_m_601_m5.jpg"
+   },
+   {
+    "t": "民兵葛二蛋",
+    "u": "http://www.iqiyi.com/v_19rrjqgqmc.html",
+    "i": "http://pic4.iqiyipic.com/image/20250109/9d/72/a_50276422_m_601_m9.jpg"
    },
    {
     "t": "我和妈妈的长征",
@@ -1632,9 +1632,19 @@
     "i": "https://u7.iqiyipic.com/image/20261115/0e/ba/pv_1255890909075500_d_601_m1_284_160.avif"
    },
    {
+    "t": "动漫",
+    "u": "https://www.iqiyi.com/v_yytc0yckyc.html",
+    "i": "https://u7.iqiyipic.com/image/20261202/65/3f/pv_3633510481735800_d_601_m1_284_160.avif"
+   },
+   {
     "t": "流落荒岛后，我苟成岛上的王，而她们还排队求我收留#动漫##二次元##漫剧##荒岛",
     "u": "https://www.iqiyi.com/v_133vtxbnxv8.html",
     "i": "https://u8.iqiyipic.com/image/20260701/ec/5b/pv_4056251882720600_d_601_284_160.avif"
+   },
+   {
+    "t": "动漫",
+    "u": "https://www.iqiyi.com/v_1p0cgw1w1f4.html",
+    "i": "https://u1.iqiyipic.com/image/20261202/1b/06/pv_6322370403211100_d_601_m1_284_160.avif"
    },
    {
     "t": "致命眷恋：我穿#动漫 #漫画推荐 #二次元",
@@ -1642,14 +1652,14 @@
     "i": "https://u3.iqiyipic.com/image/20260701/04/81/pv_5998295400013800_d_601_m1_284_160.avif"
    },
    {
-    "t": "校花萝莉吃醋生病，男主：舔狗是门技术活啊！",
-    "u": "https://www.iqiyi.com/v_dgbq8d996w.html",
-    "i": "https://pic4.iqiyipic.com/image/20240615/e1/8b/v_177020806_m_601_284_160.avif"
-   },
-   {
     "t": "小芭内被气出斑纹 #动漫 #动漫解说 #鬼灭之刃",
     "u": "https://www.iqiyi.com/v_1fai5xmrvvs.html",
     "i": "https://u4.iqiyipic.com/image/20261130/a1/fb/pv_5335706410533700_d_601_m1_284_160.avif"
+   },
+   {
+    "t": "校花萝莉吃醋生病，男主：舔狗是门技术活啊！",
+    "u": "https://www.iqiyi.com/v_dgbq8d996w.html",
+    "i": "https://pic4.iqiyipic.com/image/20240615/e1/8b/v_177020806_m_601_284_160.avif"
    },
    {
     "t": "好涩 好涩哦 #二次元 #动漫 #动漫剪辑 #动漫卡点 #漫剪素材",
@@ -1670,16 +1680,6 @@
     "t": "金导新作夜心即将来袭 女主古夜心血脉觉醒 像极了长大后的丽公主#动漫嘉年华#",
     "u": "https://www.iqiyi.com/v_2648h0jzqs0.html",
     "i": "https://u8.iqiyipic.com/image/20261124/b4/e7/pv_7981249376227900_d_601_284_160.avif"
-   },
-   {
-    "t": "美少女美伢哈哈哈#蜡笔小新 #二次元#动漫",
-    "u": "https://www.iqiyi.com/v_2c0pbdctl14.html",
-    "i": "https://u2.iqiyipic.com/image/20261130/cb/a1/pv_8485811694450900_d_601_m1_284_160.avif"
-   },
-   {
-    "t": "无惨是不是双标呀？ #鬼灭之刃 #无惨 #战斗番 #动漫",
-    "u": "https://www.iqiyi.com/v_1wj4vpga3ro.html",
-    "i": "https://u1.iqiyipic.com/image/20261127/44/1b/pv_6983355061719800_d_601_m1_284_160.avif"
    },
    {
     "t": "这一段真的看一遍笑一遍",
@@ -1776,13 +1776,53 @@
     "i": ""
    },
    {
-    "t": "群星闪耀大湾区！歌声共绘金秋盛景",
-    "u": "https://v.youku.com/v_show/id_XNjQzMTg0NzI2MA==.html",
+    "t": "《2025大湾区电影音乐晚会》，湾区升明月，清辉连山海，邀世界与明月共此时",
+    "u": "https://v.youku.com/v_show/id_XNjUwMzYzMDM3Ng==.html",
     "i": ""
    },
    {
-    "t": "纯享版：重温经典老歌！共忆光辉岁月",
-    "u": "https://v.youku.com/v_show/id_XNjQzMTg1ODQyNA==.html",
+    "t": "“湾区升明月”电影歌会集锦",
+    "u": "https://v.youku.com/v_show/id_XNjQ5NDg3NDE0NA==.html",
+    "i": ""
+   },
+   {
+    "t": "“湾区升明月”主持团精彩亮相，全阵容采访期待值拉满",
+    "u": "https://v.youku.com/v_show/id_XNjUwMzk2NTYwOA==.html",
+    "i": ""
+   },
+   {
+    "t": "李建复与胡夏一起演唱《龙的传人》",
+    "u": "https://v.youku.com/v_show/id_XNjQ5NTUwMDg2NA==.html",
+    "i": ""
+   },
+   {
+    "t": "明道现场清唱歌曲，即兴表演亲和力满分",
+    "u": "https://v.youku.com/v_show/id_XNjUwMzk2MzAwNA==.html",
+    "i": ""
+   },
+   {
+    "t": "好友齐聚大湾区！明道：这次来参加活动遇到很多熟人",
+    "u": "https://v.youku.com/v_show/id_XNjQ5NTUwMDg3Mg==.html",
+    "i": ""
+   },
+   {
+    "t": "李建复送来中秋祝福，《龙的传人》将在“大湾区”唱响",
+    "u": "https://v.youku.com/v_show/id_XNjQ5NTQ5NjQ0NA==.html",
+    "i": ""
+   },
+   {
+    "t": "归属感满满！明道分享参加“湾区升明月”晚会的感受",
+    "u": "https://v.youku.com/v_show/id_XNjUwMzk2NDQ1Ng==.html",
+    "i": ""
+   },
+   {
+    "t": "明道谈现在回看以前自己演的偶像剧，直言导演拍的真帅！",
+    "u": "https://v.youku.com/v_show/id_XNjUwMzk2MzAwMA==.html",
+    "i": ""
+   },
+   {
+    "t": "杨千嬅晚会选曲非常温暖，适合中秋团圆氛围",
+    "u": "https://v.youku.com/v_show/id_XNjQ5NTQ5OTcwOA==.html",
     "i": ""
    },
    {
@@ -1836,83 +1876,43 @@
     "i": ""
    },
    {
-    "t": "7月内地观影:华语巨制霸道统治",
-    "u": "https://v.youku.com/v_show/id_XMTI5MDc4NTExNg==.html",
+    "t": "（完）道士用三清茅山术，帮村民收服僵尸，没想到遇到对手",
+    "u": "https://v.youku.com/v_show/id_XNTg4MTYzMTAyNA==.html",
     "i": ""
    },
    {
-    "t": "8月内地观影:《终结者5》对抗国产片大军",
-    "u": "https://v.youku.com/v_show/id_XMTI5ODAyMTg5Mg==.html",
+    "t": "（完）盗墓贼在河底发现一副棺材，打开一看，里面竟是百年僵尸",
+    "u": "https://v.youku.com/v_show/id_XNTg4MTIzMTg0NA==.html",
     "i": ""
    },
    {
-    "t": "9月内地观影:《碟中谍5》引爆 《港囧》争锋",
-    "u": "https://v.youku.com/v_show/id_XMTMyMTUzNDg3Mg==.html",
+    "t": "女鬼附身镜子，可出现在任何反光面，谁料遇到了茅山后人，恐怖片",
+    "u": "https://v.youku.com/v_show/id_XNTg3ODI2NTM1Mg==.html",
     "i": ""
    },
    {
-    "t": "10月内地观影:漫威《蚁人》重磅引爆",
-    "u": "https://v.youku.com/v_show/id_XMTM0ODY5NzI2NA==.html",
+    "t": "（完）钱小豪父子联手演绎茅山天师，铲除为祸人间的玄天巨蟒",
+    "u": "https://v.youku.com/v_show/id_XNTg3MDc2NDk2OA==.html",
     "i": ""
    },
    {
-    "t": "11月内地观影:最强好莱坞保护月上演",
-    "u": "https://v.youku.com/v_show/id_XMTM3MzQ4Mjc3Mg==.html",
+    "t": "（完）老婆婆每晚在马路边打小人，只是为了等待仇人，香港恐怖片",
+    "u": "https://v.youku.com/v_show/id_XNTg2OTQyODA5Mg==.html",
     "i": ""
    },
    {
-    "t": "12月内地观影:《寻龙诀》PK《叶问3》",
-    "u": "https://v.youku.com/v_show/id_XMTQwMDg5NDA5Ng==.html",
+    "t": "（完）男人为了救弟弟折损了阳寿，只能用北斗七星阵续命，奇幻片",
+    "u": "https://v.youku.com/v_show/id_XNTg2Nzc3MDA3Ng==.html",
     "i": ""
    },
    {
-    "t": "《孤注一掷》后半段的救援细节，你看懂了吗？",
-    "u": "https://v.youku.com/v_show/id_XNTk5Njg2NDYyOA==.html",
+    "t": "（完）富商为霸占风水宝穴，害死一家三口，不料吉穴变凶穴",
+    "u": "https://v.youku.com/v_show/id_XNTg2Nzk4MzU1Mg==.html",
     "i": ""
    },
    {
-    "t": "“五星杀手”变身“讨债老爹”，看张译上演硬核温情",
-    "u": "https://v.youku.com/v_show/id_XNjE2NjY2NjY4OA==.html",
-    "i": ""
-   },
-   {
-    "t": "最新悬疑电影《消失的她》中那些细思极恐的细节，你都看出来了吗？",
-    "u": "https://v.youku.com/v_show/id_XNTk3ODIzMTU0OA==.html",
-    "i": ""
-   },
-   {
-    "t": "散去浮华！着眼于现实！王宝强导演的破笼之作！",
-    "u": "https://v.youku.com/v_show/id_XNTk4MDQzNzY3Mg==.html",
-    "i": ""
-   },
-   {
-    "t": "年度爱情神话！老戏骨强强联手，大胆聚焦空巢老人的爱情",
-    "u": "https://v.youku.com/v_show/id_XNTk3Nzk4OTQ0NA==.html",
-    "i": ""
-   },
-   {
-    "t": "硬核对决！古天乐刘青云郭富城三影帝联手激战金三角",
-    "u": "https://v.youku.com/v_show/id_XNTk4MDI1OTUxMg==.html",
-    "i": ""
-   },
-   {
-    "t": "追梦不止，《热烈》无限，这个夏天把热爱刻进青春里吧！",
-    "u": "https://v.youku.com/v_show/id_XNTk4NTczMDYwMA==.html",
-    "i": ""
-   },
-   {
-    "t": "重塑国民神话故事，震撼开启波澜壮阔的“封神”世界！",
-    "u": "https://v.youku.com/v_show/id_XNTk4ODE3MjM4NA==.html",
-    "i": ""
-   },
-   {
-    "t": "首部带有中国元素的怪兽片《巨齿鲨2：深渊》在京举行全球首映礼！",
-    "u": "https://v.youku.com/v_show/id_XNTk5MzM1MTEyOA==.html",
-    "i": ""
-   },
-   {
-    "t": "愿所有女性都能拥有逆风奔跑的力量，冲破生活中的风暴",
-    "u": "https://v.youku.com/v_show/id_XNjAwNzI2MjA1Ng==.html",
+    "t": "（完）千万不要给纸人点眼睛，不然就会出大事，恐怖片",
+    "u": "https://v.youku.com/v_show/id_XNTg2NzQ3MzgxMg==.html",
     "i": ""
    }
   ],
@@ -1968,56 +1968,6 @@
     "i": ""
    },
    {
-    "t": "甄嬛传 01",
-    "u": "https://v.youku.com/v_show/id_XMzcxNDY5ODQ4.html",
-    "i": ""
-   },
-   {
-    "t": "甄嬛传 02",
-    "u": "https://v.youku.com/v_show/id_XMzcxNDg0ODQw.html",
-    "i": ""
-   },
-   {
-    "t": "甄嬛传 74",
-    "u": "https://v.youku.com/v_show/id_XMzcyNDM4MTky.html",
-    "i": ""
-   },
-   {
-    "t": "甄嬛传 75",
-    "u": "https://v.youku.com/v_show/id_XMzcyNDUwMzc2.html",
-    "i": ""
-   },
-   {
-    "t": "甄嬛传 76",
-    "u": "https://v.youku.com/v_show/id_XMzcyNDY3NTQw.html",
-    "i": ""
-   },
-   {
-    "t": "樱桃琥珀 01",
-    "u": "https://v.youku.com/v_show/id_XNjQ4ODc4MDUwOA==.html",
-    "i": ""
-   },
-   {
-    "t": "樱桃琥珀 02",
-    "u": "https://v.youku.com/v_show/id_XNjQ4ODc3ODkzNg==.html",
-    "i": ""
-   },
-   {
-    "t": "樱桃琥珀 22",
-    "u": "https://v.youku.com/v_show/id_XNjQ4MDg5MzEzMg==.html",
-    "i": ""
-   },
-   {
-    "t": "樱桃琥珀 23",
-    "u": "https://v.youku.com/v_show/id_XNjQ4ODc4MzMyMA==.html",
-    "i": ""
-   },
-   {
-    "t": "樱桃琥珀 24",
-    "u": "https://v.youku.com/v_show/id_XNjQ4ODc4MTgwOA==.html",
-    "i": ""
-   },
-   {
     "t": "我的山与海 01",
     "u": "https://v.youku.com/v_show/id_XNjUxNjk2NjkwOA==.html",
     "i": ""
@@ -2041,109 +1991,59 @@
     "t": "我的山与海 30",
     "u": "https://v.youku.com/v_show/id_XNjUyNjEyNDUyOA==.html",
     "i": ""
+   },
+   {
+    "t": "难哄 01",
+    "u": "https://v.youku.com/v_show/id_XNjQ1NDI4ODY2MA==.html",
+    "i": ""
+   },
+   {
+    "t": "难哄 02",
+    "u": "https://v.youku.com/v_show/id_XNjQ2MTc4MTg2OA==.html",
+    "i": ""
+   },
+   {
+    "t": "难哄 30",
+    "u": "https://v.youku.com/v_show/id_XNjQ2NjIyMTYzMg==.html",
+    "i": ""
+   },
+   {
+    "t": "难哄 31",
+    "u": "https://v.youku.com/v_show/id_XNjQ2NjIxODY4NA==.html",
+    "i": ""
+   },
+   {
+    "t": "难哄 32",
+    "u": "https://v.youku.com/v_show/id_XNjQ2NjIxNzE4MA==.html",
+    "i": ""
+   },
+   {
+    "t": "唐宫奇案之青雾风鸣 01",
+    "u": "https://v.youku.com/v_show/id_XNjUyMTY1NzIzNg==.html",
+    "i": ""
+   },
+   {
+    "t": "唐宫奇案之青雾风鸣 02",
+    "u": "https://v.youku.com/v_show/id_XNjUxMjk3ODM2MA==.html",
+    "i": ""
+   },
+   {
+    "t": "唐宫奇案之青雾风鸣 32",
+    "u": "https://v.youku.com/v_show/id_XNjUxMzI1Mjg4NA==.html",
+    "i": ""
+   },
+   {
+    "t": "唐宫奇案之青雾风鸣 33",
+    "u": "https://v.youku.com/v_show/id_XNjUyMTY1NTkyOA==.html",
+    "i": ""
+   },
+   {
+    "t": "唐宫奇案之青雾风鸣 34",
+    "u": "https://v.youku.com/v_show/id_XNjUxMzI1Mjg4OA==.html",
+    "i": ""
    }
   ],
   "show": [
-   {
-    "t": "“夸下海口”大对决！时代少年团张真源连撕四人名牌终结比赛",
-    "u": "https://v.youku.com/v_show/id_XNjUzMjcwODE4OA==.html",
-    "i": ""
-   },
-   {
-    "t": "熟人局：时代少年团全自动笑料制造机",
-    "u": "https://v.youku.com/v_show/id_XNjUzMjg5NjkyNA==.html",
-    "i": ""
-   },
-   {
-    "t": "马力“泉”开奔跑启程！携手跑男团趣游泉州",
-    "u": "https://v.youku.com/v_show/id_XNjUyNDM1MjE3Ng==.html",
-    "i": ""
-   },
-   {
-    "t": "跑男档案：玩的就是食物链！爆笑加高燃撕名牌一次看个够",
-    "u": "https://v.youku.com/v_show/id_XNjUyNDA4MDUzNg==.html",
-    "i": ""
-   },
-   {
-    "t": "会员版：笑出天际！时代少年团张真源雷霆姿势“跪求”节目组打码",
-    "u": "https://v.youku.com/v_show/id_XNjUyNDA4Mzk0NA==.html",
-    "i": ""
-   },
-   {
-    "t": "群访全记录：《奔跑吧》全员整活啦！",
-    "u": "https://v.youku.com/v_show/id_XNjUyNDk1Mzk3Mg==.html",
-    "i": ""
-   },
-   {
-    "t": "游戏特辑：团魂暴击！时代少年团高能游戏特辑",
-    "u": "https://v.youku.com/v_show/id_XNjUyNTE1NTMyNA==.html",
-    "i": ""
-   },
-   {
-    "t": "《24K风暴2》悄然拉开序幕，跑男团沉浸式上演“重生”大戏！",
-    "u": "https://v.youku.com/v_show/id_XNjUzMjcwNTA3Ng==.html",
-    "i": ""
-   },
-   {
-    "t": "熟人局：对抗路！欢喜冤家白鹿范丞丞孟子义",
-    "u": "https://v.youku.com/v_show/id_XNjUzMjg4OTM4NA==.html",
-    "i": ""
-   },
-   {
-    "t": "跑男档案：泥潭互搏大战，白鹿范丞丞魏大勋按头厮杀",
-    "u": "https://v.youku.com/v_show/id_XNjUzMjg4OTQwOA==.html",
-    "i": ""
-   },
-   {
-    "t": "王牌家宴发布会：王牌家族齐跳扫腿舞",
-    "u": "https://v.youku.com/v_show/id_XNjQ5MTU2NjgwNA==.html",
-    "i": ""
-   },
-   {
-    "t": "霸道总裁是沈腾的“舒适圈”，王牌家族爆笑演绎“长安的荔枝”",
-    "u": "https://v.youku.com/v_show/id_XNjQ5MDIxMDA2OA==.html",
-    "i": ""
-   },
-   {
-    "t": "笑点浓缩版：杨幂蓝盈莹“吊打”关晓彤金靖，王牌家族遭遇“瀑布”暴击！",
-    "u": "https://v.youku.com/v_show/id_XNjQ5ODM1Mjk4MA==.html",
-    "i": ""
-   },
-   {
-    "t": "老友记：家族搭档老友互怼，沈腾贾玲笑到飙泪！",
-    "u": "https://v.youku.com/v_show/id_XNjQ5MDIyNDM1Ng==.html",
-    "i": ""
-   },
-   {
-    "t": "会员版：宋亚轩慷慨分享美味道具，杨迪硬闯甜系赛道看傻众人",
-    "u": "https://v.youku.com/v_show/id_XNjQ5ODM2NTgxMg==.html",
-    "i": ""
-   },
-   {
-    "t": "时代少年团热血加盟！沈腾化身“超粗”电线",
-    "u": "https://v.youku.com/v_show/id_XNjQ5MDIxMTYxNg==.html",
-    "i": ""
-   },
-   {
-    "t": "会员版：沈腾领舞坑坏自己人，宋亚轩爆笑嘴瓢",
-    "u": "https://v.youku.com/v_show/id_XNjQ5ODM3MDU0OA==.html",
-    "i": ""
-   },
-   {
-    "t": "唐国强专访：让年轻人喜欢可没那么容易呢",
-    "u": "https://v.youku.com/v_show/id_XNjQ5ODM2NDE5Ng==.html",
-    "i": ""
-   },
-   {
-    "t": "笑点浓缩版：沈腾被唐国强制裁！论“耍赖”，你大爷还是你大爷！",
-    "u": "https://v.youku.com/v_show/id_XNjQ5ODM1NjAwNA==.html",
-    "i": ""
-   },
-   {
-    "t": "老友记：时代少年团专场打包放送，搞笑帅哥一次看够！",
-    "u": "https://v.youku.com/v_show/id_XNjQ5MDIyNDM2MA==.html",
-    "i": ""
-   },
    {
     "t": "上：高颜值男女奔赴偏爱之岛，开局即互选心动暴击！",
     "u": "https://v.youku.com/v_show/id_XNjQ5MzY5MzMzMg==.html",
@@ -2192,6 +2092,106 @@
    {
     "t": "偏爱日记：岛民眼神拉丝宋妍霏为闺蜜操碎心",
     "u": "https://v.youku.com/v_show/id_XNjQ5MzY5NjY4NA==.html",
+    "i": ""
+   },
+   {
+    "t": "上：冬日研学社集结！奔赴奇幻破冰派对！",
+    "u": "https://v.youku.com/v_show/id_XNjUyNzY5NTcyNA==.html",
+    "i": ""
+   },
+   {
+    "t": "下：初见就开大！真心话拷问与幻想舞伴齐上阵！",
+    "u": "https://v.youku.com/v_show/id_XNjUyNzY5NzAzNg==.html",
+    "i": ""
+   },
+   {
+    "t": "碎碎念：张张观察室大怒，要把小新叉出去！",
+    "u": "https://v.youku.com/v_show/id_XNjUxOTAwODUyMA==.html",
+    "i": ""
+   },
+   {
+    "t": "大课间：首字母猜词！谁的默契配合爆棚？",
+    "u": "https://v.youku.com/v_show/id_XNjUyNzYwNDEwOA==.html",
+    "i": ""
+   },
+   {
+    "t": "加更：彩排练习努力中，颜颜小新复刻张张小葛名场面",
+    "u": "https://v.youku.com/v_show/id_XNjUyNzYwMTI4MA==.html",
+    "i": ""
+   },
+   {
+    "t": "四件套：七月的青春四件套，奶茶女孩的减重秘籍是？",
+    "u": "https://v.youku.com/v_show/id_XNjUxOTAxNDQ4MA==.html",
+    "i": ""
+   },
+   {
+    "t": "上：飞抵“亚洲之心”！分组出行大洗牌初见关系线！",
+    "u": "https://v.youku.com/v_show/id_XNjUxOTEwNTY1Ng==.html",
+    "i": ""
+   },
+   {
+    "t": "下：故事会全员泪崩！许愿神灯悄然转动命运齿轮",
+    "u": "https://v.youku.com/v_show/id_XNjUxOTEwMjgwNA==.html",
+    "i": ""
+   },
+   {
+    "t": "碎碎念：第二期就这么甜？朱朱张张大嗑特嗑！",
+    "u": "https://v.youku.com/v_show/id_XNjUyNzU5OTkyNA==.html",
+    "i": ""
+   },
+   {
+    "t": "大课间：木头人PK，怎么全是拥抱比心捶胸口？",
+    "u": "https://v.youku.com/v_show/id_XNjUyNzYwNDExMg==.html",
+    "i": ""
+   },
+   {
+    "t": "上：赵露思喜综首秀！爆梗炸翻全场",
+    "u": "https://v.youku.com/v_show/id_XNjUyNjY5NDEyMA==.html",
+    "i": ""
+   },
+   {
+    "t": "下：赵露思首演能否逃过睡大街？",
+    "u": "https://v.youku.com/v_show/id_XNjUxODIwMDE0NA==.html",
+    "i": ""
+   },
+   {
+    "t": "纯享版：赵露思与新人梗点拉满",
+    "u": "https://v.youku.com/v_show/id_XNjUyNjcwODQxMg==.html",
+    "i": ""
+   },
+   {
+    "t": "露思精编：爆梗女王赵露思来啦！灵动与可爱无缝切换",
+    "u": "https://v.youku.com/v_show/id_XNjUyNjcxMDI5Mg==.html",
+    "i": ""
+   },
+   {
+    "t": "会员版：厚本集结萌新演员整活高能来袭",
+    "u": "https://v.youku.com/v_show/id_XNjUyNjcxMzAwOA==.html",
+    "i": ""
+   },
+   {
+    "t": "上：萌！赵露思复刻童年造型，二狗拆散两对情侣？",
+    "u": "https://v.youku.com/v_show/id_XNjUxODE4Mjc3Mg==.html",
+    "i": ""
+   },
+   {
+    "t": "下：赵露思笑到脑壳发昏？选手惊曝上亿身价",
+    "u": "https://v.youku.com/v_show/id_XNjUxODIwMDE0OA==.html",
+    "i": ""
+   },
+   {
+    "t": "纯享版：赵露思大张伟舞台元气满格，刘旸一开口全是梗",
+    "u": "https://v.youku.com/v_show/id_XNjUyNjcwNTQ4NA==.html",
+    "i": ""
+   },
+   {
+    "t": "露思精编：认真却不刻板，可爱而不失幽默的赵露思上线啦",
+    "u": "https://v.youku.com/v_show/id_XNjUxODIwNjczNg==.html",
+    "i": ""
+   },
+   {
+    "t": "会员版：宋木子附身！喜剧人后台笑疯了",
+    "u": "https://v.youku.com/v_show/id_XNjUxODIwODU0MA==.html",
     "i": ""
    }
   ],
@@ -2247,56 +2247,6 @@
     "i": ""
    },
    {
-    "t": "残酷",
-    "u": "https://v.youku.com/v_show/id_XNjUxMDY5MjA1Mg==.html",
-    "i": ""
-   },
-   {
-    "t": "培育师 鳞泷左近次",
-    "u": "https://v.youku.com/v_show/id_XNjUwMjM0NzUxMg==.html",
-    "i": ""
-   },
-   {
-    "t": "复健训练",
-    "u": "https://v.youku.com/v_show/id_XNjUwMjM0NTg2NA==.html",
-    "i": ""
-   },
-   {
-    "t": "继子 栗花落香奈乎",
-    "u": "https://v.youku.com/v_show/id_XNjUxMDY5MjA3Ng==.html",
-    "i": ""
-   },
-   {
-    "t": "新的任务",
-    "u": "https://v.youku.com/v_show/id_XNjUwMjMzOTk3Ng==.html",
-    "i": ""
-   },
-   {
-    "t": "辰南 站起来！",
-    "u": "https://v.youku.com/v_show/id_XNjQ4NTgxNTAyMA==.html",
-    "i": ""
-   },
-   {
-    "t": "战城南！",
-    "u": "https://v.youku.com/v_show/id_XNjQ5MzcxNTEyMA==.html",
-    "i": ""
-   },
-   {
-    "t": "祸水东引",
-    "u": "https://v.youku.com/v_show/id_XNjUyMjA1MjgwMA==.html",
-    "i": ""
-   },
-   {
-    "t": "东方长明",
-    "u": "https://v.youku.com/v_show/id_XNjUxMzY1MzQwMA==.html",
-    "i": ""
-   },
-   {
-    "t": "五帝加冕",
-    "u": "https://v.youku.com/v_show/id_XNjUyMjA1NTQ3Ng==.html",
-    "i": ""
-   },
-   {
     "t": "长寿预见师傅之死，小师妹入门体检",
     "u": "https://v.youku.com/v_show/id_XNTkzNjcwOTkwOA==.html",
     "i": ""
@@ -2319,6 +2269,56 @@
    {
     "t": "亲朋团聚众宾欢，长寿云霄结良缘",
     "u": "https://v.youku.com/v_show/id_XNjUzODIyOTgwMA==.html",
+    "i": ""
+   },
+   {
+    "t": "玄灵出世 宗门决裂",
+    "u": "https://v.youku.com/v_show/id_XNTk1MDg3MzE2MA==.html",
+    "i": ""
+   },
+   {
+    "t": "天降真火 初入恒岳",
+    "u": "https://v.youku.com/v_show/id_XNTk1MDg3MzI4MA==.html",
+    "i": ""
+   },
+   {
+    "t": "立场抉择 越狱谋动",
+    "u": "https://v.youku.com/v_show/id_XNjUzNTA2OTk4OA==.html",
+    "i": ""
+   },
+   {
+    "t": "舍身破局 亲恩断裂",
+    "u": "https://v.youku.com/v_show/id_XNjUyNzQ2MTU4OA==.html",
+    "i": ""
+   },
+   {
+    "t": "同心破魔 情定诸天",
+    "u": "https://v.youku.com/v_show/id_XNjUzNzUzNzQ0NA==.html",
+    "i": ""
+   },
+   {
+    "t": "奈奈生,成为神明",
+    "u": "https://v.youku.com/v_show/id_XNDU2ODkyMDI4.html",
+    "i": ""
+   },
+   {
+    "t": "被盯上的神明",
+    "u": "https://v.youku.com/v_show/id_XNDYwMDg2MTYw.html",
+    "i": ""
+   },
+   {
+    "t": "神使，走上街头",
+    "u": "https://v.youku.com/v_show/id_XNDg2NzczMjk2.html",
+    "i": ""
+   },
+   {
+    "t": "奈奈生，放弃做神",
+    "u": "https://v.youku.com/v_show/id_XNDg5ODc1OTE2.html",
+    "i": ""
+   },
+   {
+    "t": "开始做神了",
+    "u": "https://v.youku.com/v_show/id_XNDkyNzU1NTg0.html",
     "i": ""
    }
   ]
