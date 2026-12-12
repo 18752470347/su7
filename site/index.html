@@ -1037,10 +1037,23 @@ html.dark-mode .profile-row .subtitle .line-2{
 .profile-row .avatar-center-wrap::before{display:none}
 .avatar-center{position:relative;z-index:1}
 .avatar-halo{
-  position:absolute;left:50%;top:50%;width:82px;height:82px;margin:-41px 0 0 -41px;
+  position:absolute;left:50%;top:50%;width:100px;height:100px;margin:-50px 0 0 -50px;
   border-radius:50%;z-index:0;pointer-events:none;
-  background:radial-gradient(circle,rgba(178,96,255,.58) 0%,rgba(91,108,255,.40) 34%,rgba(255,92,147,.20) 56%,rgba(255,92,147,0) 74%);
-  filter:blur(10px);will-change:transform,opacity;
+  /* §58 棘手的旧写法：这层原来挂 filter:blur(10px)，同时做 scale .94→1.08 的脉冲。
+     模糊内核是按元素**当前尺寸**算的，scale 一帧一变，等于每帧重跑一次 10px 高斯
+     —— 60 次/秒、无一刻可复用。改成把「柔」画进渐变本身：色标一路插到 100% 才
+     收干净，边缘宽度和原来 blur 后的观感一致，但合成器只需按 transform 缩放位图。
+     另外 82→100px：blur 实际散射半径约 10px（半衰之后再淡 10px 才看不见），
+     只靠渐变收尾会显得光环小一圈，用尺寸补，浓度反而要往下压，
+     不然紫色会盖过外面那圈彩虹。 */
+  background:radial-gradient(circle,
+    rgba(178,96,255,.46) 0%,
+    rgba(163,92,255,.42) 16%,
+    rgba(120,102,255,.34) 34%,
+    rgba(190,88,190,.22) 54%,
+    rgba(255,92,147,.09) 76%,
+    rgba(255,92,147,0) 100%);
+  will-change:transform,opacity;
   animation:avatarHaloPulse 4.8s ease-in-out infinite;
 }
 .avatar-center::before{
@@ -1048,8 +1061,14 @@ html.dark-mode .profile-row .subtitle .line-2{
   width:calc(var(--avatar-size) + 13px);height:calc(var(--avatar-size) + 13px);
   margin:calc((var(--avatar-size) + 13px) / -2) 0 0 calc((var(--avatar-size) + 13px) / -2);
   border-radius:50%;z-index:0;pointer-events:none;
-  background:conic-gradient(from 0deg,#FF7AC8,#FFD36E,#5EE7DF,#8FA8FF,#B06AB3,#FF7AC8);
-  filter:blur(2px) saturate(165%);
+  background:conic-gradient(from 0deg,#FF2DB5,#FFC01E,#10DFD0,#4E8BFF,#A22AB0,#FF2DB5);
+  /* §58 原来这里是 filter:blur(2px) saturate(165%)。环是 9s 匀速自转的，
+     而 filter 只能在**未变换**坐标系里执行 —— 每转一帧就要拿原图重算一次模糊+饱和，
+     纹理等于永远不能缓存。删掉后 rotate 退化成纯粹的「旋转一张现成位图」，合成器直接干。
+     saturate(165%) 的活交给色标本身：六个色相仍按原来的 60° 均匀分布（位置不动，
+     色带不会跑偏），每个色标往「更艳、稍暗」的方向推一档 —— 0.65 的饱和增益落到
+     中间插值段最明显，所以直接加在端点上才补得回来。
+     深色底上这圈是本页最艳的东西，宁可略艳一分也不要它变灰。 */
   will-change:transform;
   animation:avatarRingSpin 9s linear infinite;
 }
@@ -1822,7 +1841,9 @@ html.dark-mode .wx7-temp .track{background:rgba(150,165,220,.22)}
   animation:none!important;
   will-change:auto;
 }
-.low-perf .avatar-halo{filter:blur(8px);opacity:.8}
+/* §58 这行原先是 filter:blur(8px) —— 主样式去掉 blur 之后，它反而会把模糊
+   给低端机重新加回来（低端机本来就跑不动模糊）。现在只压透明度 */
+.low-perf .avatar-halo{opacity:.8}
 .low-perf .weather-widget::before,
 .low-perf .weather-widget::after{filter:blur(10px)}
 .low-perf .toast{backdrop-filter:none}
@@ -2899,10 +2920,17 @@ html{
   background-image:
     radial-gradient(122% 58% at 0% -10%,#B7CEFF 0%,rgba(183,206,255,0) 62%),
     radial-gradient(98% 52% at 104% -4%,#FFB7DB 0%,rgba(255,183,219,0) 63%),
-    radial-gradient(92% 46% at 50% 108%,#AFF5E6 0%,rgba(175,245,230,0) 66%),
+    /* §58 底部薄荷锚点压淡：原来 #AFF5E6（G-R=+70 本身极绿）铺到 92%×46%，
+       黄霾撤掉之后它成了整页最扎眼的色块 —— 实测页底 G-R 冲到 +34，
+       而顶部只有 +6，上下像两种色温。现在色值换成 #D7EFEA（G-R=+24）、
+       半径收窄到 80%×40%、淡出让 66% 提前到 58%：
+       青绿退成"页脚有点凉"的暗示，不再是色块。 */
+    radial-gradient(80% 40% at 50% 108%,#D7EFEA 0%,rgba(190,240,232,0) 58%),
     radial-gradient(72% 42% at 10% 56%,rgba(166,154,255,.58) 0%,rgba(166,154,255,0) 70%),
     radial-gradient(66% 38% at 94% 74%,rgba(138,222,255,.48) 0%,rgba(138,222,255,0) 70%),
-    linear-gradient(164deg,#F3F7FF 0%,#F8F2FF 44%,#EDFAF8 100%);
+    /* 末站 #EDFAF8 换成 #EFF6FB：R 提 2、G 降 4，从"淡薄荷"移到"冷白"，
+       只影响最底下那一条，卡片底板不参与 */
+    linear-gradient(164deg,#F3F7FF 0%,#F8F2FF 44%,#EFF6FB 100%);
 }
 html.dark-mode{
   background-color:#06060D;
@@ -3350,10 +3378,12 @@ html.dark-mode .wxfx-flare{mix-blend-mode:screen}
 .wxfx-fog{position:absolute;inset:0;opacity:0;transition:opacity 2.2s var(--ease)}
 .wxfx-fog i{
   position:absolute;left:-35%;width:170%;height:46vh;border-radius:50%;
-  background:radial-gradient(closest-side,var(--fx-fog) 0%,transparent 78%);
-  /* §55 去掉 will-change：170% 宽 + blur(22px) 的层再永久提层，雾天时和云层叠加
-     就是同一类浪费（见云层上的说明） */
-  filter:blur(22px);
+  /* §58 渐变收尾 78% → 96%：这层原来挂 filter:blur(22px)，可它自己就是一条
+     radial-gradient，边缘天生是柔的 —— 模糊只是把已经柔的边再糊一遍，
+     代价是 170% 宽 × 46vh（约 38 万像素）每帧重算一次 22px 高斯。
+     把「再多柔一点」直接写进渐变里，合成器不用再开 filter pass。
+     §55 已去掉 will-change，这里保持去掉。 */
+  background:radial-gradient(closest-side,var(--fx-fog) 0%,transparent 96%);
 }
 .wxfx-fog i:nth-child(1){top:-2%;animation:fxfFog 46s ease-in-out infinite}
 .wxfx-fog i:nth-child(2){top:28%;opacity:.82;animation:fxfFog 64s ease-in-out infinite reverse}
@@ -3371,9 +3401,9 @@ html.dark-mode .wxfx-flare{mix-blend-mode:screen}
 .wxfx-smog{position:absolute;inset:0;opacity:0;transition:opacity 2.4s var(--ease)}
 .wxfx-smog i{
   position:absolute;left:-40%;width:180%;height:52vh;border-radius:50%;
-  background:radial-gradient(closest-side,var(--fx-smog) 0%,transparent 76%);
-  /* §55 同雾层 */
-  filter:blur(26px);
+  /* §58 同雾层：blur(26px) 换成渐变收尾 76% → 96%。
+     霾团比雾层更宽（180% × 52vh），26px 高斯压在这上面是全页最贵的一笔逐帧开销 */
+  background:radial-gradient(closest-side,var(--fx-smog) 0%,transparent 96%);
 }
 .wxfx-smog i:nth-child(1){top:34%;animation:fxfFog 74s ease-in-out infinite}
 .wxfx-smog i:nth-child(2){top:64%;opacity:.85;animation:fxfFog 96s ease-in-out infinite reverse}
@@ -3860,8 +3890,9 @@ html.dark-mode .wxfx-fogmask{
 .wxfx-fogfront{position:absolute;inset:0;opacity:0;transition:opacity 3s var(--ease)}
 .wxfx-fogfront i{
   position:absolute;left:-40%;width:180%;height:58vh;border-radius:50%;
-  background:radial-gradient(closest-side,var(--fx-fog-front) 0%,transparent 74%);
-  filter:blur(15px);will-change:transform;
+  /* §58 同样处理：blur(15px) → 渐变收尾 74% → 96%；顺带删掉 will-change ——
+     这是无限循环位移的元素，永久提层只会让合成器一直挂着这几张大图 */
+  background:radial-gradient(closest-side,var(--fx-fog-front) 0%,transparent 96%);
 }
 .wxfx-fogfront i:nth-child(1){top:-14%;animation:fxfDrift 52s ease-in-out infinite}
 .wxfx-fogfront i:nth-child(2){top:26%;opacity:.86;animation:fxfDrift 71s ease-in-out infinite reverse}
@@ -4155,6 +4186,22 @@ html.fx-idle .wxfx-storm i,
 html.fx-idle .wxfx-storm i>b,
 html.fx-idle .wxfx-sky i,
 html.fx-idle .wxfx-sky i>b{
+  animation-play-state:paused;
+}
+/* §58 空闲时把「纯装饰」的常驻动画一起停掉。
+   昨天这 7 条里只有云被管住了，光环脉冲 / 头像环自转 / 轨道小点公转 /
+   灵动岛扫光 / 三行文字流光这 5 条仍在全速跑。它们没有任何信息量，
+   人不在看的时候纯粹是在烧电。
+   用 paused 而不是 none：暂停保留当前进度，碰一下屏幕就从原处接着走，
+   不会出现「一碰就跳回起点」的突兀感。 */
+html.fx-idle .avatar-halo,
+html.fx-idle .avatar-center::before,
+html.fx-idle .avatar-orbit,
+html.fx-idle .dynamic-island::before,
+html.fx-idle .island-grad,
+html.fx-idle .profile-row .name,
+html.fx-idle .profile-row .subtitle .line-1,
+html.fx-idle .profile-row .subtitle .line-2{
   animation-play-state:paused;
 }
 /* ---- 47.1b 云的两级动效（乌云 / 白云共用） ----
