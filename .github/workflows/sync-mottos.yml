@@ -1,17 +1,28 @@
-name: 同步云端座右铭
+name: 同步云端快照
 
 # 云服务端点按 Origin 精确匹配，只认应用保留域名
 # (hongdou-home.app.workbuddy.host)。GitHub Pages 的 origin
 # 是 18752470347.github.io，浏览器直连会被 403 挡掉，而平台
 # 没有「加 origin 白名单」的接口。所以在这里由服务端抓一份
-# 快照提交进仓库，让 Pages 版本也能显示云端句子。
+# 快照提交进仓库，让 Pages 版本也能显示云端数据。
 #
-# 表里加了句子 → 最多 6 小时自动进入快照；也可手动触发。
+# 触发方式（2026-12-12 调整）：
+#   · push —— 每次改完页面推上来就跑一次，这是主路径
+#   · workflow_dispatch —— 手动点 Run workflow
+#   · schedule —— 保留但别指望：GitHub 对新仓库的定时任务会静默
+#     跳过，本仓库实测八小时里 0 次运行。主路径是 push。
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'mottos.json'
+      - 'anniversaries.json'
+      - 'site/mottos.json'
+      - 'site/anniversaries.json'
+  workflow_dispatch:
   schedule:
     - cron: '17 */6 * * *'
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -22,17 +33,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 拉取 mottos 表并写快照
+      - name: 拉取两张表并写快照
         run: python3 tools/snapmottos.py
 
       - name: 有变化才提交
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- mottos.json site/mottos.json; then
+          FILES="mottos.json anniversaries.json site/mottos.json site/anniversaries.json"
+          if git diff --quiet -- $FILES; then
             echo "没有变化，跳过提交"
             exit 0
           fi
-          git add mottos.json site/mottos.json
-          git commit -m "chore: 同步云端座右铭快照"
+          git add $FILES
+          git commit -m "chore: 同步云端快照"
           git push
