@@ -9,7 +9,7 @@
      · 视频一律不管（mp4 走 Range 请求，缓存既命中不了也占地方）
    换版本只需改 VERSION；activate 会删掉所有旧缓存。
 */
-var VERSION = 'su-fa36165-v47';
+var VERSION = 'su-fa36165-v48';
 var SHELL = './index.html';
 var CORE = [
     './',

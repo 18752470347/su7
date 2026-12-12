@@ -10498,9 +10498,45 @@ html.sheet-open{overscroll-behavior:none}
                 (function syncMottosFromCloud() {
                     // 云端校验的是发布域名的 origin，file:// 下没有 origin，直接跳过
                     if (!/^https?:$/.test(location.protocol)) return;
+
+                    /* 两条路，同一份数据：
+                       ① SDK 实时读表 —— 只在应用保留域名下能过 origin 校验。
+                          云服务端点是按 Origin 精确匹配的（实测 github.io 预检 403
+                          access_denied），平台没有「加 origin 白名单」的接口，
+                          所以别处访问时这条路必然失败，不是配置漏了。
+                       ② 同源快照 mottos.json —— 由 perf/snapmottos.py 从云端抓下来
+                          放进发布目录，同源 fetch 没有 CORS 限制，任何域名都能读。
+                          代价是句子有滞后：云表改完要重跑脚本并重新发布。
+                       SDK 成功就以实时数据为准（cloudWon 挡住快照）；2.5s 内没拿到
+                       实时数据就上快照，保证 GitHub Pages 那边也有云端句子。 */
+                    var cloudWon = false, snapTried = false;
+
+                    function mergeList(list) {
+                        if (!list || typeof list.length !== 'number') return 0;
+                        var rows = [], i;
+                        for (i = 0; i < list.length; i++) rows.push({ content: list[i] });
+                        return mergeCloudMottos(rows);
+                    }
+
+                    function fromSnapshot() {
+                        if (cloudWon || snapTried) return;
+                        snapTried = true;
+                        try {
+                            fetch('mottos.json', { cache: 'no-cache' }).then(function (r) {
+                                return r.ok ? r.json() : null;
+                            }).then(function (list) {
+                                if (cloudWon) return;
+                                var n = mergeList(list);
+                                if (n) window.__mottoSnapshot = { rows: list.length, added: n };
+                            }).catch(function () {});
+                        } catch (e) {}
+                    }
+
                     function run() {
                         try {
-                            if (!window.WorkBuddyCloud || !window.WorkBuddyCloud.createWorkBuddyCloud) return;
+                            if (!window.WorkBuddyCloud || !window.WorkBuddyCloud.createWorkBuddyCloud) {
+                                fromSnapshot(); return;
+                            }
                             var cloud = window.WorkBuddyCloud.createWorkBuddyCloud(CLOUD_CFG);
                             cloud.database.from('mottos')
                                 .select('content, sort_order')
@@ -10508,18 +10544,20 @@ html.sheet-open{overscroll-behavior:none}
                                 .order('sort_order', { ascending: true })
                                 .limit(500)
                                 .then(function (res) {
-                                    if (!res || res.error) return;
+                                    if (!res || res.error) { fromSnapshot(); return; }
+                                    cloudWon = true;
                                     var rows = res.data || [];
                                     window.__mottoCloud = { rows: rows.length, added: mergeCloudMottos(rows) };
-                                }, function () {});
-                        } catch (e) {}
+                                }, function () { fromSnapshot(); });
+                        } catch (e) { fromSnapshot(); }
                     }
                     var cs = document.createElement('script');
                     cs.src = 'https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
                     cs.async = true;
                     cs.onload = run;
-                    cs.onerror = function () {};   // CDN 不通就永远用本地池
+                    cs.onerror = fromSnapshot;     // CDN 不通就上快照，再不行留本地池
                     document.head.appendChild(cs);
+                    setTimeout(fromSnapshot, 2500); // SDK 迟迟不回也别干等
                 })();
 
                 TimerManager.add('weather', function() {
